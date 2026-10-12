@@ -26,3 +26,15 @@ def staff_required(fn):
             })
         return fn(*args, **kwargs)
     return wrapper
+
+def user_required(fn):
+    @wraps(fn)
+    def wrapper(*args, **kwargs):
+        verify_jwt_in_request()
+        claims = get_jwt()
+        if claims.get("role") != "user":
+            return jsonify({
+                "error": "user access required"
+            })
+        return fn(*args, **kwargs)
+    return wrapper
