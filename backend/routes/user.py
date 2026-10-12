@@ -60,3 +60,31 @@ def history():
     bookings = Booking.query.filter_by(user_id=user_id).all()
     result = [b.to_dict() for b in bookings]
     return jsonify(result)
+
+@user_bp.route('/book/<int:trek_id>', methods=["POST"])
+@user_required
+def book(trek_id):
+    user_id = get_jwt_identity()
+    trek = Trek.query.get_or_404(trek_id)
+
+    if trek.status != "Open":
+        return jsonify({'error': f"Trek is {trek.status}. booking is only allowed on Open Treks"}), 400
+    
+    if trek.available_slots <= 0:
+        return jsonify({'error': "No slots available for booking"}), 400
+    
+    existing = Booking.query.filter_by(user_id=user_id, trek_id=trek_id).filter(trek.status != 'Cancelled').first()
+    if existing:
+        return jsonify({'error': "You have already booked this trek"}), 400
+    
+    booking = Booking(
+        user_id=user_id,
+        trek_id=trek_id,
+        status='Booked'
+    )
+
+    trek.available_slots -= 1
+    db.session.add(booking)
+    db.session.commit()
+
+    return jsonify({'message': 'Trek booked successfully', 'Booking': booking.to_dict()})
