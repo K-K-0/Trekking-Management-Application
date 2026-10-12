@@ -105,7 +105,7 @@ def delete_trek(trek_id):
 
 @admin_bp.route("/trek/<int:trek_id>/assign", methods=["POST"])
 @admin_required
-def delete_trek(trek_id):
+def assign_trek(trek_id):
     trek = Trek.query.get_or_404(trek_id)
 
     if not trek:
