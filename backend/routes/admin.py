@@ -93,3 +93,11 @@ def update_trek(trek_id):
         "message": "Trek updated",
         "trek": trek.to_dict()
     }), 201
+
+@admin_bp.route("/trek/<int:trek_id>", methods=["DELETE"])
+def delete_trek(trek_id):
+    trek = Trek.query.get_or_404(trek_id)
+    db.session.delete(trek)
+    db.session.commit()
+
+    return jsonify({"message": "Trek deleted successfully", "trek": trek.to_dict()}), 200
