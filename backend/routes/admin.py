@@ -166,3 +166,18 @@ def get_users():
     users = User.query.filter_by(role="user").all()
     result = [u.to_dict() for u in users]
     return jsonify(result)
+
+@admin_bp.route("/user/<int:user_id>/status", methods=["POST"])
+def update_status(user_id):
+    user = User.query.get_or_404(user_id)
+    data = request.get_json()
+    new_status = data["status"]
+
+    allowed = ["Active", "Deactive", "Blacklist"]
+    if new_status not in allowed:
+        return jsonify({"error": f"status must be one of {allowed}"})
+
+    user.status = new_status
+    db.session.commit()
+    return jsonify({'message': f"status updated to {new_status}", "user": user.to_dict()}), 200
+
