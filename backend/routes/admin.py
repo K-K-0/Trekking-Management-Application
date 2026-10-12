@@ -151,3 +151,11 @@ def create_staff():
     db.session.commit()
 
     return jsonify({'message': 'staff added successfully', 'staff': staff.to_dict()}), 200
+
+@admin_bp.route('/staff/<int:staff_id>', methods=["DELETE"])
+@admin_required
+def delete_staff(staff_id):
+    staff = User.query.filter_by(id=staff_id,role='staff').first()
+    db.session.delete(staff)
+    db.session.commit()
+    return jsonify({"message": "staff deleted successfully", "trek": staff.to_dict()}), 200
