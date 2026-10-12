@@ -35,3 +35,17 @@ def profile():
     return jsonify({
         "user": user.to_dict()
     })
+
+@user_bp.route('/profile', methods=["PUT"])
+@user_required
+def update_profile():
+    user_id = get_jwt_identity()
+    user = User.query.get(user_id)
+    data = request.get_json()
+
+    if "name" in data:
+        user.name = data['name']
+    if "email" in data:
+        user.email = data['email']
+    if data.get('password'):
+        user.password = generate_password_hash(data['password'])
