@@ -54,5 +54,30 @@ def update_slots(trek_id):
 
     return jsonify({"message": "slots updated successfully", "trek": trek.to_dict()}), 200
 
+@staff_bp.route('/treks/<int:trek_id>/status', methods=['PUT'])
+@staff_required
+def update_status(trek_id):
+    staff_id = get_jwt_identity()
+    trek = Trek.query.filter_by(id=trek_id, staff_id=staff_id).first()
 
+    if not trek:
+        return jsonify({"error": "Trek not found or not assigned to you"}), 403
+    
+    data = request.get_json()
+    new_status = data.get('status')
+
+    allowed = ['Open', 'Closed','Active', 'Completed']
+    if new_status not in allowed:
+        return jsonify({'error': f"Status must be in {allowed}"})
+    
+    if new_status == 'Completed':
+        Booking.query.filter_by(trek_id=trek_id, status='Booked').update({
+            "status": "Completed"
+        })
+
+    trek.status = new_status
+    db.session.commit()
+    # delete_cache(f"trek:{trek_id}")
+
+    return jsonify({"message": f"Trek status set to {new_status}", "Trek": trek.to_dict()})
 
