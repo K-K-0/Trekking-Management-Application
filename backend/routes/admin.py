@@ -121,3 +121,33 @@ def delete_trek(trek_id):
     db.session.commit()
 
     return jsonify({"message": "staff assigned successfullt", "trek": trek.to_dict()}), 201
+
+@admin_bp.route("/staff", methods=["GET"])
+def get_staff():
+    staff = User.query.filter_by(role="staff").all()
+    result = [s.to_dict for s in staff]
+    return jsonify(result), 200
+
+@admin_bp.route("/staff", methods=["POST"])
+def create_staff():
+
+    data = request.get_json()
+    name = data["name"]
+    email = data["email"]
+    password = generate_password_hash(data["password"])
+
+    if User.query.filter_by(email=email).first():
+        return jsonify({'error': "email is already existed"})
+
+    staff = User(
+        name=name,
+        email=email,
+        password=password,
+        role="staff",
+        status="Active"
+    )
+
+    db.session.add(staff)
+    db.session.commit()
+
+    return jsonify({'message': 'staff added successfully', 'staff': staff.to_dict()}), 200
