@@ -221,3 +221,122 @@ def get_bookings():
     bookings = Booking.query.all()
     result = [b.to_dict() for b in bookings]
     return jsonify(result), 200
+
+@admin_bp.route("/stats", methods=["GET"])
+@admin_required
+def stats():
+
+    from sqlalchemy import func
+    treks_by_status = {}
+
+    trek_status_data = (
+        db.session.query(Trek.status, func.count(Trek.id))
+        .group_by(Trek.status)
+        .all()
+    )
+
+    for status, count in trek_status_data:
+        treks_by_status[status] = count
+
+    treks_by_difficulty = {}
+
+    difficulty_data = (
+        db.session.query(Trek.difficulty, func.count(Trek.id))
+        .group_by(Trek.difficulty)
+        .all()
+    )
+
+    for difficulty, count in difficulty_data:
+        treks_by_difficulty[difficulty] = count
+
+
+    bookings_by_status = {}
+
+    booking_data = (
+        db.session.query(Booking.status, func.count(Booking.id))
+        .group_by(Booking.status)
+        .all()
+    )
+
+    for status, count in booking_data:
+        bookings_by_status[status] = count
+
+
+    popular_data = (
+        db.session.query(
+            Trek,
+            func.count(Booking.id).label("booking_count")
+        )
+        .outerjoin(Booking)
+        .group_by(Trek.id)
+        .order_by(func.count(Booking.id).desc())
+        .limit(5)
+        .all()
+    )
+
+    popular_treks = []
+
+    for trek, booking_count in popular_data:
+
+        popular_treks.append({
+            "trek_id": trek.id,
+            "trek_name": trek.name,
+            "location": trek.location,
+            "difficulty": trek.difficulty,
+            "booking_count": booking_count
+        })
+
+
+    staff_users = User.query.filter_by(role="staff").all()
+
+    staff_workload = []
+
+    for staff in staff_users:
+
+        total_participants = 0
+
+        for trek in staff.treks:
+            total_participants += len(trek.bookings)
+
+        staff_workload.append({
+            "staff_id": staff.id,
+            "staff_name": staff.name,
+            "total_participants": total_participants
+        })
+
+    summary = {
+        "total_treks": Trek.query.count(),
+
+        "total_users":
+            User.query.filter_by(role="user").count(),
+
+        "total_staff":
+            User.query.filter_by(role="staff").count(),
+
+        "total_bookings":
+            Booking.query.count(),
+
+        "completed_treks":
+            Trek.query.filter_by(status="Completed").count(),
+
+        "open_treks":
+            Trek.query.filter_by(status="Open").count(),
+
+        "active_bookings":
+            Booking.query.filter_by(status="Booked").count(),
+    }
+
+
+    return jsonify({
+        "treks_by_status": treks_by_status,
+
+        "treks_by_difficulty": treks_by_difficulty,
+
+        "bookings_by_status": bookings_by_status,
+
+        "popular_treks": popular_treks,
+
+        "staff_workload": staff_workload,
+
+        "summary": summary
+    }), 200
