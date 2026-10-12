@@ -26,3 +26,12 @@ def dashboard():
         "Completed": sum(1 for b in bookings if b.status == 'Completed'),
         "Cancelled": sum(1 for b in bookings if b.status == 'Cancelled'),
     }), 201
+
+@user_bp.route('/profile', methods=['GET'])
+@user_required
+def profile():
+    user_id = get_jwt_identity()
+    user = User.query.get(user_id)
+    return jsonify({
+        "user": user.to_dict()
+    })
