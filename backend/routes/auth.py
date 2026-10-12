@@ -59,3 +59,13 @@ def login():
         "token":   token,
         "user":    user.to_dict(),
     }), 200
+
+@auth_bp.route("/me", methods=["GET"])
+@jwt_required()
+def me():
+    user_id = get_jwt_identity()
+    user = User.query.get(user_id)
+    if not user:
+        return jsonify({"error": "User is not exist"})
+
+    return jsonify({"user": user.to_dict()})
