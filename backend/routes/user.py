@@ -88,3 +88,18 @@ def book(trek_id):
     db.session.commit()
 
     return jsonify({'message': 'Trek booked successfully', 'Booking': booking.to_dict()})
+
+@user_bp.route('/cancel/<int:booking_id>', methods=['PUT'])
+@user_required
+def cancel_booking(booking_id):
+    user_id = get_jwt_identity()
+    booking = Booking.query.filter_by(id=booking_id, user_id=user_id).first_or_404()
+
+    if booking.status != 'Booked':
+        return jsonify({'error': "only active booking can be cancelled"})
+    
+    booking.status = 'Cancelled'
+    booking.treks.available_slots += 1
+    db.session.commit()
+
+    return jsonify({'message': 'Booking cancelled successfully', "booking": booking.to_dict()}), 200
