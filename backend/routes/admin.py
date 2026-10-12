@@ -159,3 +159,10 @@ def delete_staff(staff_id):
     db.session.delete(staff)
     db.session.commit()
     return jsonify({"message": "staff deleted successfully", "trek": staff.to_dict()}), 200
+
+@admin_bp.route('/user', methods=['GET'])
+@admin_required
+def get_users():
+    users = User.query.filter_by(role="user").all()
+    result = [u.to_dict() for u in users]
+    return jsonify(result)
