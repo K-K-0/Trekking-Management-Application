@@ -49,3 +49,6 @@ def update_profile():
         user.email = data['email']
     if data.get('password'):
         user.password = generate_password_hash(data['password'])
+
+    db.session.commit()
+    return jsonify({"message": "profile updated successfully ", "User": user.to_dict()})
