@@ -181,3 +181,32 @@ def update_status(user_id):
     db.session.commit()
     return jsonify({'message': f"status updated to {new_status}", "user": user.to_dict()}), 200
 
+@admin_bp.route('/search', methods=['GET'])
+@admin_required
+def search():
+    q    = request.args.get("q", "").strip()
+    kind = request.args.get("type", "trek")
+
+    if not q:
+        return jsonify({'error': 'query required'}), 404
+    if kind == 'trek':
+        result = Trek.query.filter(
+            Trek.name.ilike(f"%{q}%") | Trek.location.ilike(f"%{q}%")
+        ).all()
+        return jsonify([t.to_dict() for t in result])
+    
+    elif kind == 'staff':
+        result = User.query.filter(
+            User.role == 'staff',
+            User.name.ilike(f"%{q}%") | User.email.ilike(f"%{q}%")
+        ).all()
+        return jsonify([t.to_dict() for t in result])
+    
+    elif kind == 'user':
+        result = User.query.filter(
+            User.role == 'user',
+            User.name.ilike(f"%{q}%") | User.email.ilike(f"%{q}%")
+        ).all()
+        return jsonify([t.to_dict() for t in result])
+    
+    return jsonify({'error': "type must be trek, user, staff"})
