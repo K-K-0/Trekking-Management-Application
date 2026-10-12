@@ -42,3 +42,22 @@ def get_treks():
     set_cache(cache_key, result, ttl=300)
 
     return jsonify({"source": "db", "result":result}), 200
+
+@trek_bp.route("/<int:trek_id>", methods=['GET'])
+def get_trek(trek_id):
+    
+    cache_key = f"trek:{trek_id}"
+    cached = get_cache(cache_key)
+    if cached:
+        return jsonify({
+            'source': 'cache',
+            'data': cached
+        })
+    trek = Trek.query.get_or_404(trek_id)
+    if not trek:
+        return jsonify({"error": "Trek is not available"})
+    result = trek.to_dict()
+
+    set_cache(cache_key, result, ttl=300)
+
+    return jsonify(result), 200
