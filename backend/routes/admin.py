@@ -101,3 +101,23 @@ def delete_trek(trek_id):
     db.session.commit()
 
     return jsonify({"message": "Trek deleted successfully", "trek": trek.to_dict()}), 200
+
+@admin_bp.route("/trek/<int:trek_id>/assign", methods=["POST"])
+def delete_trek(trek_id):
+    trek = Trek.query.get_or_404(trek_id)
+
+    if not trek:
+        return jsonify({"error": "trek is not existed"})
+
+    data = request.get_json()
+    staff_id = data.get("staff_id")
+
+    if staff_id:
+        staff = User.query.filter_by(role="staff").first()
+        if not staff:
+            return jsonify({"error": "staff member not found"}), 404
+
+    trek.staff_id=staff_id
+    db.session.commit()
+
+    return jsonify({"message": "staff assigned successfullt", "trek": trek.to_dict()}), 201
