@@ -95,6 +95,7 @@ def update_trek(trek_id):
     }), 201
 
 @admin_bp.route("/trek/<int:trek_id>", methods=["DELETE"])
+@admin_required
 def delete_trek(trek_id):
     trek = Trek.query.get_or_404(trek_id)
     db.session.delete(trek)
@@ -103,6 +104,7 @@ def delete_trek(trek_id):
     return jsonify({"message": "Trek deleted successfully", "trek": trek.to_dict()}), 200
 
 @admin_bp.route("/trek/<int:trek_id>/assign", methods=["POST"])
+@admin_required
 def delete_trek(trek_id):
     trek = Trek.query.get_or_404(trek_id)
 
@@ -129,6 +131,7 @@ def get_staff():
     return jsonify(result), 200
 
 @admin_bp.route("/staff", methods=["POST"])
+@admin_required
 def create_staff():
 
     data = request.get_json()
@@ -168,6 +171,7 @@ def get_users():
     return jsonify(result)
 
 @admin_bp.route("/user/<int:user_id>/status", methods=["POST"])
+@admin_required
 def update_status(user_id):
     user = User.query.get_or_404(user_id)
     data = request.get_json()
@@ -210,3 +214,10 @@ def search():
         return jsonify([t.to_dict() for t in result])
     
     return jsonify({'error': "type must be trek, user, staff"})
+
+@admin_bp.route("bookings", methods=["GET"])
+@admin_required
+def get_bookings():
+    bookings = Booking.query.all()
+    result = [b.to_dict() for b in bookings]
+    return jsonify(result), 200
