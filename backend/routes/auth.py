@@ -31,3 +31,31 @@ def register():
     db.session.commit()
 
     return jsonify({"Message": "Registeration successful", "user": user.to_dict()}), 201
+
+@auth_bp.route("/login", methods=["POST"])
+def login():
+    data = request.get_json()
+
+    email = data.get("email")
+    password = data.get("password")
+
+    if not email:
+        return jsonify({"message": "Email required"})
+    if not password:
+        return jsonify({"message": "password is required"})
+    
+    user = User.query.filter_by(email=email).first()
+    if not user or not check_password_hash(user.password, password):
+        return jsonify({"error": "Invalid email or password"})
+    
+
+    if user.status != "Active":
+        return jsonify({"message": "User is Blacklisted "})
+    
+    token = create_access_token(identity=str(user.id), additional_claims={"role": user.role, "name": user.name})
+
+    return jsonify({
+        "message": "Login successful",
+        "token":   token,
+        "user":    user.to_dict(),
+    }), 200
