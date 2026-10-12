@@ -61,3 +61,35 @@ def create_trek():
     db.session.commit()
 
     return jsonify({"Trek": trek.to_dict()})
+
+@admin_bp.route("/trek/<int:trek_id>", methods=["PUT"])
+@admin_required
+def update_trek(trek_id):
+    trek = Trek.query.get_or_404(trek_id)
+    data = request.get_json()
+    if "name" in data:
+        trek.name = data["name"]
+
+    if "location" in data:
+        trek.location = data["location"]
+
+    if "difficulty" in data:
+        trek.difficulty = data["difficulty"]
+
+    if "duration" in data:
+        trek.duration = data["duration"]
+
+    if "start_date" in data:
+        trek.start_date = data["start_date"]
+
+    if "end_date" in data:
+        trek.end_date = data["end_date"]
+
+    if "status" in data:
+        trek.status = data["status"]
+
+    db.session.commit()
+    return jsonify({
+        "message": "Trek updated",
+        "trek": trek.to_dict()
+    }), 201
