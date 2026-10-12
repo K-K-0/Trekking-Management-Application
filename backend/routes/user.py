@@ -52,3 +52,11 @@ def update_profile():
 
     db.session.commit()
     return jsonify({"message": "profile updated successfully ", "User": user.to_dict()})
+
+@user_bp.route('/history', methods=['GET'])
+@user_required
+def history():
+    user_id = get_jwt_identity()
+    bookings = Booking.query.filter_by(user_id=user_id).all()
+    result = [b.to_dict() for b in bookings]
+    return jsonify(result)
