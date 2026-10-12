@@ -19,3 +19,10 @@ def dashboard():
         "Total Staff": User.query.filter_by(role="staff").count(),
         "Total Bookings": Booking.query.count()
     })
+
+@admin_bp.route('/treks', methods=["GET"])
+@admin_required
+def get_treks():
+    treks = Trek.query.all()
+    result = [trek.to_dict() for trek in treks]
+    return jsonify(result), 201
