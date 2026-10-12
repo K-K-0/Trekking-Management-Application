@@ -103,3 +103,38 @@ def cancel_booking(booking_id):
     db.session.commit()
 
     return jsonify({'message': 'Booking cancelled successfully', "booking": booking.to_dict()}), 200
+
+# @user_bp.route("/export-history", methods=["POST"])
+# @user_required
+# def export_history():
+
+#     user_id = get_jwt_identity()
+
+#     from celery_jobs.export_job import export_booking_history
+#     task = export_booking_history.delay(user_id)
+
+#     return jsonify({
+#         "message": "Export Started",
+#         "task_id": task.id
+#     }), 202
+
+# @user_bp.route('/download-history', methods=['GET'])
+# @user_required
+# def download_history():
+    
+#     user_id = get_jwt_identity()
+
+#     filename = f"exports/booking_history_{user_id}.csv"
+#     if not user_id:
+#         return "no user id"
+
+#     if not os.path.exists(filename):
+
+#         return jsonify({
+#             "error": "Export file not found. Generate export first."
+#         }), 404
+
+#     return send_file(
+#         filename,
+#         as_attachment=True
+#     )
