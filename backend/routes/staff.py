@@ -32,3 +32,27 @@ def get_participants(trek_id):
     
     bookings = Booking.query.filter_by(trek_id=trek_id, status='Booked').all()
     return jsonify({'bookings': [b.to_dict() for b in bookings]})
+
+@staff_bp.route('/treks/<int:trek_id>/slots', methods=['PUT'])
+@staff_required
+def update_slots(trek_id):
+    staff_id = get_jwt_identity()
+    trek = Trek.query.filter_by(id=trek_id, staff_id=staff_id).first()
+
+    data = request.get_json()
+    slots = data.get('available_slots')
+
+    if slots is None or int(slots) < 0:
+        return jsonify({"error": "Valid available_slots required"}), 400
+    
+    if int(slots) > trek.total_slots:
+        return jsonify({'error': 'cannot create more than total slots'})
+    
+    trek.available_slots = int(slots)
+    db.session.commit()
+    # delete_cache(f"trek:{trek_id}")
+
+    return jsonify({"message": "slots updated successfully", "trek": trek.to_dict()}), 200
+
+
+
