@@ -1,7 +1,7 @@
-from service.redis import get_cache, set_cache
+# from service.redis import get_cache, set_cache
 
 from flask import Blueprint, request, jsonify
-from models.Trek import Trek
+from model.trek import Trek
 
 trek_bp = Blueprint("treks", __name__)
 
