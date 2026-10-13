@@ -24,7 +24,7 @@ def register():
         email=email,
         password=generate_password_hash(password),
         role="user",
-        status="active",
+        status="Active",
     )
 
     db.session.add(user)
