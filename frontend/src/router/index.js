@@ -4,13 +4,15 @@ import Login from "@/pages/auth/Login.vue";
 import AdminDashboard from "@/pages/admin/AdminDashboard.vue";
 import Treks from "@/pages/admin/Treks.vue";
 import CreateTrek from "@/pages/admin/CreateTrek.vue";
+import EditTrek from "@/pages/admin/EditTrek.vue";
 
 const routes = [
     { path: '/registration', component: Registration },
     { path: '/login', component: Login },
     { path: '/admin/dashboard', component: AdminDashboard },
     { path: '/admin/treks', component: Treks },
-    { path: '/admin/treks/create', component: CreateTrek },
+    { path: '/admin/trek/add', component: CreateTrek },
+    { path: '/admin/trek/edit/:id', component: EditTrek },
 
 ]
 

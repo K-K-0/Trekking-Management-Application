@@ -18,8 +18,8 @@ const deleteTrek = async (id) => {
     try {
         await API.delete(`/api/admin/trek/${id}`)
         treks()
-    } catch (error) { 
-        console.log(error) 
+    } catch (error) {
+        console.log(error)
     }
 }
 // console.log(data)
@@ -30,16 +30,87 @@ onMounted(() => {
 </script>
 
 <template>
-    <div>
-        <div v-for="trek in data" :key="trek.id" class="trek-card" style="margin-bottom: 20px;">
-            <div>Name: {{ trek.name }}</div>
-            <div>Location: {{ trek.location }}</div>
-            <div>Difficulty: {{ trek.difficulty }}</div>
-            <div>Total slots: {{ trek.total_slots }}</div>
-            <div>Status: {{ trek.status }}</div>
-            <button class="btn btn-sm rounded-3 px-2" @click="deleteTrek(trek.id)">
-                delete
-            </button>
+    <div class="container mt-4">
+
+        <!-- Header -->
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h3 class="fw-bold">Treks</h3>
+
+            <router-link to="/admin/trek/add" class="btn btn-primary">
+                + Add New Trek
+            </router-link>
         </div>
+
+        <!-- Search -->
+        <div class="mb-3">
+            <input type="text" class="form-control" placeholder="Search treks...">
+        </div>
+
+        <!-- Table -->
+        <table class="table table-bordered table-hover align-middle text-center">
+
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Trek Name</th>
+                    <th>Location</th>
+                    <th>Difficulty</th>
+                    <th>Slots</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr v-for="trek in data" :key="trek.id">
+
+                    <td>{{ trek.id }}</td>
+
+                    <td>{{ trek.name }}</td>
+
+                    <td>{{ trek.location }}</td>
+
+                    <td>{{ trek.difficulty }}</td>
+
+                    <td>{{ trek.total_slots }}</td>
+
+                    <td>
+                        <span :class="trek.status == 'Open'
+                            ? 'badge bg-success'
+                            : 'badge bg-danger'">
+                            {{ trek.status }}
+                        </span>
+                    </td>
+
+                    <td>
+
+                        <router-link :to="`/admin/trek/edit/${trek.id}`" class="btn btn-sm btn-warning me-2">
+                            Edit
+                        </router-link>
+
+                        <button class="btn btn-sm btn-danger" @click="deleteTrek(trek.id)">
+                            Delete
+                        </button>
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
     </div>
 </template>
+
+<style scoped>
+.table {
+    background: white;
+    border-radius: 8px;
+}
+
+h3 {
+    margin: 0;
+}
+</style>
