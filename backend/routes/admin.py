@@ -14,10 +14,10 @@ admin_bp = Blueprint("admin", __name__)
 @admin_required
 def dashboard():
     return jsonify({
-        "Total treks": Trek.query.count(),
-        "Total users": User.query.filter_by(role="user").count(),
-        "Total Staff": User.query.filter_by(role="staff").count(),
-        "Total Bookings": Booking.query.count()
+        "total_treks": Trek.query.count(),
+        "total_users": User.query.filter_by(role="user").count(),
+        "total_staff": User.query.filter_by(role="staff").count(),
+        "total_bookings": Booking.query.count()
     })
 
 @admin_bp.route('/treks', methods=["GET"])
