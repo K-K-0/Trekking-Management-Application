@@ -21,16 +21,19 @@ onMounted(() => {
     <div>
         <h2>Admin Dashboard</h2>
         <div>
-            Total Treks {{ data.total_treks }}
+            Total Treks: {{ data.total_treks }}
         </div>
         <div>
-            Total Users (Trekkers) {{ data.total_users }}
+            Total Users (Trekkers): {{ data.total_users }}
         </div>
         <div>
-            Total Staff {{ data.total_staff }}
+            Total Staff: {{ data.total_staff }}
         </div>
         <div>
-            Total Bookings {{ data.total_bookings }}
+            Total Bookings: {{ data.total_bookings }}
+        </div>
+        <div>
+            Recent Bookings: {{ data.recent_bookings }}
         </div>
     </div>
 </template>
