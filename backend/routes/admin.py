@@ -89,12 +89,14 @@ def update_trek(trek_id):
 
     if "status" in data:
         trek.status = data["status"]
+    
 
     db.session.commit()
     return jsonify({
         "message": "Trek updated",
         "trek": trek.to_dict()
     }), 201
+    
 
 @admin_bp.route("/trek/<int:trek_id>", methods=["DELETE"])
 @admin_required
