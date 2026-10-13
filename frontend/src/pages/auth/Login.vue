@@ -14,6 +14,10 @@ const handlelogin = async () => {
         localStorage.setItem('token', data.token)
         localStorage.setItem('role', data.user.role)
         console.log("login successfull")
+
+        if (data.user.role === 'admin')  router.push('/admin/dashboard')
+        if (data.user.role === 'staff')  router.push('/staff/dashboard')
+        if (data.user.role === 'user')   router.push('/user/dashboard')
     } catch (error) {
         console.log(error)
     }
