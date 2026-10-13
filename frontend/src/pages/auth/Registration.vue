@@ -20,17 +20,18 @@ const handleRegistration = async () => {
         <form @submit.prevent="handleRegistration"">
             <div class="mb-3">
                 <label class="form-label fw-semibold small">Name</label>
+                <input type="text" class="form-control" placeholder="Enter Your Name" v-model="form.name" required />
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-semibold small">email</label>
                 <input type="email" class="form-control" placeholder="you@example.com" v-model="form.email" required />
             </div>
             <div class="mb-3">
-                <label class="form-label fw-semibold small">Name</label>
-                <input type="email" class="form-control" placeholder="you@example.com" v-model="form.email" required />
-            </div>
-            <div class="mb-3">
-                <label class="form-label fw-semibold small">Name</label>
-                <input type="email" class="form-control" placeholder="you@example.com" v-model="form.email" required />
+                <label class="form-label fw-semibold small">password</label>
+                <input type="password" class="form-control" placeholder="*********" v-model="form.password" required />
             </div>
             <button type="submit"> Register </button>
         </form>
+        
     </div>
 </template>
