@@ -13,6 +13,15 @@ const treks = async () => {
         console.log(error)
     }
 }
+
+const deleteTrek = async (id) => {
+    try {
+        await API.delete(`/api/admin/trek/${id}`)
+        treks()
+    } catch (error) { 
+        console.log(error) 
+    }
+}
 // console.log(data)
 
 onMounted(() => {
@@ -22,12 +31,15 @@ onMounted(() => {
 
 <template>
     <div>
-         <div v-for="trek in data" :key="trek.id" class="trek-card" style="margin-bottom: 20px;">
+        <div v-for="trek in data" :key="trek.id" class="trek-card" style="margin-bottom: 20px;">
             <div>Name: {{ trek.name }}</div>
             <div>Location: {{ trek.location }}</div>
             <div>Difficulty: {{ trek.difficulty }}</div>
             <div>Total slots: {{ trek.total_slots }}</div>
             <div>Status: {{ trek.status }}</div>
+            <button class="btn btn-sm rounded-3 px-2" @click="deleteTrek(trek.id)">
+                delete
+            </button>
         </div>
     </div>
 </template>
