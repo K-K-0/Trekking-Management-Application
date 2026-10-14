@@ -40,7 +40,20 @@ const assignStaff = async (trekId, staffId) => {
     } catch (error) { console.log(error) }
 }
 
-
+const Search = async (event) => {
+    const query = event.target.value.trim()
+    if (!query) {
+        treks()
+        return
+    }
+    try {
+        const response = await API.get(`/api/admin/search/trek?q=${query}`)
+        data.value = response.data
+    } catch (error) {
+        console.error(error)
+        data.value = []
+    }
+}
 
 onMounted(() => {
     treks()
@@ -67,7 +80,7 @@ onMounted(() => {
 
             <!-- Search -->
             <div class="mb-3">
-                <input type="text" class="form-control" placeholder="Search treks...">
+                <input type="text" class="form-control" placeholder="Search treks by name or location..." @input="Search">
             </div>
 
             <!-- Table -->
