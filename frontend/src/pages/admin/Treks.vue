@@ -1,40 +1,47 @@
 <script setup>
-
-import AdminNavbar from '@/components/AdminNavbar.vue';
 import API from '@/api/axios';
+import AdminNavbar from '@/components/AdminNavbar.vue';
 import { ref, onMounted } from 'vue';
 
+const data = ref([])
 const staff = ref([])
-const statusOptions = ['Active', 'Inactive']
+
+const treks = async () => {
+    try {
+        const response = await API.get('/api/admin/treks')
+        data.value = response.data
+    } catch (error) {
+        console.log(error)
+    }
+}
+
+const deleteTrek = async (id) => {
+    try {
+        await API.delete(`/api/admin/trek/${id}`)
+        treks()
+    } catch (error) {
+        console.log(error)
+    }
+}
 
 const fetchStaff = async () => {
     try {
-        const response = await API.get("/api/admin/staff")
+        const response = await API.get('/api/admin/staff')
         staff.value = response.data
     } catch (error) {
-        console.log(error)
+        console.error(error)
     }
 }
 
-const deleteStaff = async (id) => {
+const assignStaff = async (trekId, staffId) => {
     try {
-        await API.delete(`/api/admin/staff/${id}`)
-        fetchStaff()
-    } catch (error) {
-        console.log(error)
-    }
-}
-
-const editStatus = async (id, newStatus) => {
-    try {
-        await API.post(`/api/admin/staff/${id}/status`, { status: newStatus })
-        fetchStaff()
-    } catch (error) {
-        console.log(error)
-    }
+        await API.post(`/api/admin/trek/${trekId}/assign`, { staff_id: staffId })
+        treks()
+    } catch (error) { console.log(error) }
 }
 
 onMounted(() => {
+    treks()
     fetchStaff()
 })
 </script>
@@ -49,16 +56,16 @@ onMounted(() => {
 
             <!-- Header -->
             <div class="d-flex justify-content-between align-items-center mb-3">
-                <h3 class="fw-bold">Staff</h3>
+                <h3 class="fw-bold">Treks</h3>
 
-                <router-link to="/admin/staff/add" class="btn btn-primary">
-                    + Add New Staff
+                <router-link to="/admin/trek/add" class="btn btn-primary">
+                    + Add New Trek
                 </router-link>
             </div>
 
             <!-- Search -->
             <div class="mb-3">
-                <input type="text" class="form-control" placeholder="Search staff...">
+                <input type="text" class="form-control" placeholder="Search treks...">
             </div>
 
             <!-- Table -->
@@ -67,33 +74,45 @@ onMounted(() => {
                     <thead class="table-light">
                         <tr>
                             <th>ID</th>
-                            <th>Name</th>
-                            <th>Gmail</th>
+                            <th>Trek Name</th>
+                            <th>Location</th>
+                            <th>Difficulty</th>
+                            <th>Slots</th>
                             <th>Status</th>
                             <th>Actions</th>
                         </tr>
                     </thead>
 
                     <tbody>
-                        <tr v-for="member in staff" :key="member.id">
-                            <td>{{ member.id }}</td>
-                            <td>{{ member.name }}</td>
-                            <td>{{ member.email }}</td>
+                        <tr v-for="trek in data" :key="trek.id">
+                            <td>{{ trek.id }}</td>
+                            <td>{{ trek.name }}</td>
+                            <td>{{ trek.location }}</td>
+                            <td>{{ trek.difficulty }}</td>
+                            <td>{{ trek.total_slots }}</td>
                             <td>
-                                <span :class="member.status == 'Active' ? 'badge bg-success' : 'badge bg-danger'">
-                                    {{ member.status }}
+                                <span :class="trek.status == 'Open' ? 'badge bg-success' : 'badge bg-danger'">
+                                    {{ trek.status }}
                                 </span>
                             </td>
                             <td>
-                                <div class="d-flex justify-content-center align-items-center gap-2">
-                                    <select class="form-select form-select-sm w-auto" :value="member.status"
-                                        @change="editStatus(member.id, $event.target.value)">
-                                        <option v-for="s in statusOptions" :key="s" :value="s">{{ s }}</option>
-                                    </select>
+                                <div class="d-flex justify-content-center align-items-center gap-2 flex-nowrap">
+                                    <router-link :to="`/admin/trek/edit/${trek.id}`" class="btn btn-sm btn-warning">
+                                        Edit
+                                    </router-link>
 
-                                    <button class="btn btn-sm btn-danger" @click="deleteStaff(member.id)">
+                                    <button class="btn btn-sm btn-danger" @click="deleteTrek(trek.id)">
                                         Delete
                                     </button>
+
+                                    <select class="form-select form-select-sm rounded-3 w-auto"
+                                        :value="trek.staff_id || ''"
+                                        @change="assignStaff(trek.id, Number($event.target.value))">
+                                        <option value="">-- Assign Staff --</option>
+                                        <option v-for="member in staff" :key="member.id" :value="member.id">
+                                            {{ member.name }}
+                                        </option>
+                                    </select>
                                 </div>
                             </td>
                         </tr>
@@ -114,6 +133,7 @@ onMounted(() => {
 .admin-content {
     flex: 1;
     min-width: 0;
+    /* prevents table from overflowing the flex container */
     background: #f8f9fa;
 }
 
