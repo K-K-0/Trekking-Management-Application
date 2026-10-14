@@ -18,7 +18,7 @@
       </router-link>
 
       <router-link to="/admin/staff" class="nav-link" active-class="active">
-        <span class="me-3 fs-5">👨‍💼</span> Trekking
+        <span class="me-3 fs-5">👨‍💼</span> Trekking Staff
       </router-link>
 
       <router-link to="/admin/users" class="nav-link" active-class="active">

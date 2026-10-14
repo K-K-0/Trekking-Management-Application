@@ -6,6 +6,7 @@ import Treks from "@/pages/admin/Treks.vue";
 import CreateTrek from "@/pages/admin/CreateTrek.vue";
 import EditTrek from "@/pages/admin/EditTrek.vue";
 import CreateStaff from "@/pages/admin/CreateStaff.vue";
+import Staff from "@/pages/admin/Staff.vue";
 
 const routes = [
     { path: '/registration', component: Registration },
@@ -15,6 +16,8 @@ const routes = [
     { path: '/admin/trek/add', component: CreateTrek },
     { path: '/admin/trek/edit/:id', component: EditTrek },
     { path: '/admin/staff/add', component: CreateStaff },
+    { path: '/admin/staff', component: Staff },
+
 
 ]
 
