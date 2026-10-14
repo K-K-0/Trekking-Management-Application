@@ -213,35 +213,48 @@ def update_status(user_id):
     db.session.commit()
     return jsonify({'message': f"status updated to {new_status}", "user": user.to_dict()}), 200
 
-@admin_bp.route('/search', methods=['GET'])
+@admin_bp.route('/search/trek', methods=['GET'])
 @admin_required
-def search():
+def search_trek():
     q    = request.args.get("q", "").strip()
-    kind = request.args.get("type", "trek")
 
     if not q:
         return jsonify({'error': 'query required'}), 404
-    if kind == 'trek':
-        result = Trek.query.filter(
-            Trek.name.ilike(f"%{q}%") | Trek.location.ilike(f"%{q}%")
-        ).all()
-        return jsonify([t.to_dict() for t in result])
     
-    elif kind == 'staff':
-        result = User.query.filter(
-            User.role == 'staff',
-            User.name.ilike(f"%{q}%") | User.email.ilike(f"%{q}%")
-        ).all()
-        return jsonify([t.to_dict() for t in result])
+    result = Trek.query.filter(
+        Trek.name.ilike(f"%{q}%") | Trek.location.ilike(f"%{q}%")
+    ).all()
+    return jsonify([t.to_dict() for t in result])
     
-    elif kind == 'user':
-        result = User.query.filter(
-            User.role == 'user',
-            User.name.ilike(f"%{q}%") | User.email.ilike(f"%{q}%")
-        ).all()
-        return jsonify([t.to_dict() for t in result])
+@admin_bp.route('/search/user', methods=['GET'])
+@admin_required
+def search_user():
+    q    = request.args.get("q", "").strip()
+
+    if not q:
+        return jsonify({'error': 'query required'}), 404
     
-    return jsonify({'error': "type must be trek, user, staff"})
+    result = User.query.filter(
+                User.role == 'user',
+                User.name.ilike(f"%{q}%") | User.email.ilike(f"%{q}%")
+            ).all()
+            
+    return jsonify([t.to_dict() for t in result])
+
+@admin_bp.route('/search/staff', methods=['GET'])
+@admin_required
+def search_staff():
+    q    = request.args.get("q", "").strip()
+
+    if not q:
+        return jsonify({'error': 'query required'}), 404
+    
+    result = User.query.filter(
+                User.role == 'staff',
+                User.name.ilike(f"%{q}%") | User.email.ilike(f"%{q}%")
+            ).all()
+    return jsonify([t.to_dict() for t in result])
+
 
 @admin_bp.route("bookings", methods=["GET"])
 @admin_required
