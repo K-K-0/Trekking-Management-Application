@@ -10,19 +10,19 @@
 
     <div class="sidebar d-flex flex-column bg-white border-end flex-shrink-0"
      style="width: 250px; height: 100vh; position: sticky; top: 0;">
-      <router-link to="/admin/dashboard" class="nav-link" active-class="active">
+      <router-link to="/staff/dashboard" class="nav-link" active-class="active">
         <span class="me-3 fs-5">🏠</span> Dashboard
       </router-link>
 
-      <router-link to="/admin/treks" class="nav-link" active-class="active">
+      <router-link to="/staff/treks" class="nav-link" active-class="active">
         <span class="me-3 fs-5">🥾</span> My Treks
       </router-link>
 
-      <router-link to="/admin/staff" class="nav-link" active-class="active">
+      <router-link to="/staff/users" class="nav-link" active-class="active">
         <span class="me-3 fs-5">👨‍💼</span> Participents
       </router-link>
 
-      <router-link to="/admin/users" class="nav-link" active-class="active">
+      <router-link to="/staff/profile" class="nav-link" active-class="active">
         <span class="me-3 fs-5">👥</span> Profile
       </router-link>
 
