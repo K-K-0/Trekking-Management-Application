@@ -1,30 +1,41 @@
 <script setup>
-import API from '@/api/axios';
+
 import AdminNavbar from '@/components/AdminNavbar.vue';
+import API from '@/api/axios';
 import { ref, onMounted } from 'vue';
 
-const data = ref([])
+const staff = ref([])
+const statusOptions = ['Active', 'Inactive']
 
-const treks = async () => {
+const fetchStaff = async () => {
     try {
-        const response = await API.get('/api/admin/treks')
-        data.value = response.data
+        const response = await API.get("/api/admin/staff")
+        staff.value = response.data
     } catch (error) {
         console.log(error)
     }
 }
 
-const deleteTrek = async (id) => {
+const deleteStaff = async (id) => {
     try {
-        await API.delete(`/api/admin/trek/${id}`)
-        treks()
+        await API.delete(`/api/admin/staff/${id}`)
+        fetchStaff()
+    } catch (error) {
+        console.log(error)
+    }
+}
+
+const editStatus = async (id, newStatus) => {
+    try {
+        await API.post(`/api/admin/staff/${id}/status`, { status: newStatus })
+        fetchStaff()
     } catch (error) {
         console.log(error)
     }
 }
 
 onMounted(() => {
-    treks()
+    fetchStaff()
 })
 </script>
 
@@ -38,16 +49,16 @@ onMounted(() => {
 
             <!-- Header -->
             <div class="d-flex justify-content-between align-items-center mb-3">
-                <h3 class="fw-bold">Treks</h3>
+                <h3 class="fw-bold">Staff</h3>
 
-                <router-link to="/admin/trek/add" class="btn btn-primary">
-                    + Add New Trek
+                <router-link to="/admin/staff/add" class="btn btn-primary">
+                    + Add New Staff
                 </router-link>
             </div>
 
             <!-- Search -->
             <div class="mb-3">
-                <input type="text" class="form-control" placeholder="Search treks...">
+                <input type="text" class="form-control" placeholder="Search staff...">
             </div>
 
             <!-- Table -->
@@ -56,34 +67,34 @@ onMounted(() => {
                     <thead class="table-light">
                         <tr>
                             <th>ID</th>
-                            <th>Trek Name</th>
-                            <th>Location</th>
-                            <th>Difficulty</th>
-                            <th>Slots</th>
+                            <th>Name</th>
+                            <th>Gmail</th>
                             <th>Status</th>
                             <th>Actions</th>
                         </tr>
                     </thead>
 
                     <tbody>
-                        <tr v-for="trek in data" :key="trek.id">
-                            <td>{{ trek.id }}</td>
-                            <td>{{ trek.name }}</td>
-                            <td>{{ trek.location }}</td>
-                            <td>{{ trek.difficulty }}</td>
-                            <td>{{ trek.total_slots }}</td>
+                        <tr v-for="member in staff" :key="member.id">
+                            <td>{{ member.id }}</td>
+                            <td>{{ member.name }}</td>
+                            <td>{{ member.email }}</td>
                             <td>
-                                <span :class="trek.status == 'Open' ? 'badge bg-success' : 'badge bg-danger'">
-                                    {{ trek.status }}
+                                <span :class="member.status == 'Active' ? 'badge bg-success' : 'badge bg-danger'">
+                                    {{ member.status }}
                                 </span>
                             </td>
                             <td>
-                                <router-link :to="`/admin/trek/edit/${trek.id}`" class="btn btn-sm btn-warning me-2">
-                                    Edit
-                                </router-link>
-                                <button class="btn btn-sm btn-danger" @click="deleteTrek(trek.id)">
-                                    Delete
-                                </button>
+                                <div class="d-flex justify-content-center align-items-center gap-2">
+                                    <select class="form-select form-select-sm w-auto" :value="member.status"
+                                        @change="editStatus(member.id, $event.target.value)">
+                                        <option v-for="s in statusOptions" :key="s" :value="s">{{ s }}</option>
+                                    </select>
+
+                                    <button class="btn btn-sm btn-danger" @click="deleteStaff(member.id)">
+                                        Delete
+                                    </button>
+                                </div>
                             </td>
                         </tr>
                     </tbody>
@@ -103,7 +114,6 @@ onMounted(() => {
 .admin-content {
     flex: 1;
     min-width: 0;
-    /* prevents table from overflowing the flex container */
     background: #f8f9fa;
 }
 

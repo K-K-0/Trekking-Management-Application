@@ -3,6 +3,9 @@
 import AdminNavbar from '@/components/AdminNavbar.vue';
 import API from '@/api/axios';
 import { ref } from 'vue';
+import { useRouter } from 'vue-router';
+
+const router = useRouter()
 
 const form = ref({ name: "", email: "", password: "" })
 
@@ -36,16 +39,16 @@ const AddStaff = async () => {
             <form @submit.prevent="AddStaff" class="p-4">
                 <div class="mb-3">
                     <label class="form-label fw-semibold small">Name</label>
-                    <input type="text" class="form-control" placeholder="Name of the treks" v-model="form.name"
+                    <input type="text" class="form-control" placeholder="Name of the Staff" v-model="form.name"
                         required />
                 </div>
                 <div class="mb-3">
                     <label class="form-label fw-semibold small">email</label>
-                    <input type="email" class="form-control" placeholder="Location" v-model="form.email" required />
+                    <input type="email" class="form-control" placeholder="Email" v-model="form.email" required />
                 </div>
                 <div class="mb-3">
                     <label class="form-label fw-semibold small">Password</label>
-                    <input type="password" class="form-control" placeholder="difficulty" v-model="form.password"
+                    <input type="password" class="form-control" placeholder="Password" v-model="form.password"
                         required />
                 </div>
                 <button type="submit" class="btn btn-primary"> Create Staff </button>

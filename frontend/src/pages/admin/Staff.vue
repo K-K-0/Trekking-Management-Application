@@ -5,6 +5,7 @@ import API from '@/api/axios';
 import { ref, onMounted } from 'vue';
 
 const staff = ref([])
+const statusOptions = ['Active', 'Deactive', 'Blacklist']
 
 const fetchStaff = async () => {
     try {
@@ -24,6 +25,17 @@ const deleteStaff = async (id) => {
     }
 }
 
+const editStatus = async (id, newStatus) => {
+    try {
+        await API.post(`/api/admin/staff/${id}/status`, { status: newStatus })
+        fetchStaff() 
+    } catch (error) {
+        console.error("Submission failed:", error)
+    }
+}
+
+
+
 onMounted(() => {
     fetchStaff()
 })
@@ -39,7 +51,7 @@ onMounted(() => {
 
             <!-- Header -->
             <div class="d-flex justify-content-between align-items-center mb-3">
-                <h3 class="fw-bold">Treks</h3>
+                <h3 class="fw-bold">Staff</h3>
 
                 <router-link to="/admin/staff/add" class="btn btn-primary">
                     + Add New Staff
@@ -75,9 +87,17 @@ onMounted(() => {
                                 </span>
                             </td>
                             <td>
-                                <button class="btn btn-sm btn-danger" @click="deleteStaff(trek.id)">
-                                    Delete
-                                </button>
+
+                                <select class="form-select form-select-sm w-auto mx-auto" :value="trek.status"
+                                    @change="editStatus(trek.id, $event.target.value)">
+                                    <option v-for="s in statusOptions" :key="s" :value="s">{{ s }}</option>
+                                </select>
+
+                                <span>
+                                    <button class="btn btn-sm btn-danger" @click="deleteStaff(trek.id)">
+                                        Delete
+                                    </button>
+                                </span>
                             </td>
                         </tr>
                     </tbody>
