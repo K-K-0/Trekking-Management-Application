@@ -131,7 +131,7 @@ def assign_trek(trek_id):
 @admin_bp.route("/staff", methods=["GET"])
 def get_staff():
     staff = User.query.filter_by(role="staff").all()
-    result = [s.to_dict for s in staff]
+    result = [s.to_dict() for s in staff]
     return jsonify(result), 200
 
 @admin_bp.route("/staff", methods=["POST"])
@@ -166,6 +166,22 @@ def delete_staff(staff_id):
     db.session.delete(staff)
     db.session.commit()
     return jsonify({"message": "staff deleted successfully", "trek": staff.to_dict()}), 200
+
+@admin_bp.route("/staff/<int:user_id>/status", methods=["POST"])
+@admin_required
+def updatestaff_status(user_id):
+    user = User.query.get_or_404(user_id)
+    data = request.get_json()
+    new_status = data["status"]
+
+    allowed = ["Active", "Deactive", "Blacklist"]
+    if new_status not in allowed:
+        return jsonify({"error": f"status must be one of {allowed}"})
+
+    user.status = new_status
+    db.session.commit()
+    return jsonify({'message': f"status updated to {new_status}", "user": user.to_dict()}), 200
+
 
 @admin_bp.route('/user', methods=['GET'])
 @admin_required
