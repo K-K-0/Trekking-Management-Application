@@ -28,9 +28,24 @@ const deleteStaff = async (id) => {
 const editStatus = async (id, newStatus) => {
     try {
         await API.post(`/api/admin/staff/${id}/status`, { status: newStatus })
-        fetchStaff() 
+        fetchStaff()
     } catch (error) {
         console.error("Submission failed:", error)
+    }
+}
+
+const Search = async (event) => {
+    const query = event.target.value.trim()
+    if(!query) {
+        fetchStaff()
+        return
+    }
+    try {
+        const response = await API.get(`/api/admin/search/staff?q=${query}`)
+        staff.value = response.data
+    } catch (error) {
+        console.error(error)
+        staff.value = []
     }
 }
 
@@ -60,7 +75,8 @@ onMounted(() => {
 
             <!-- Search -->
             <div class="mb-3">
-                <input type="text" class="form-control" placeholder="Search staff...">
+                <input type="text" class="form-control" placeholder="Search staff by name or email..."
+                    @input="Search">
             </div>
 
             <!-- Table -->

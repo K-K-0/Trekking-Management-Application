@@ -40,6 +40,8 @@ const assignStaff = async (trekId, staffId) => {
     } catch (error) { console.log(error) }
 }
 
+
+
 onMounted(() => {
     treks()
     fetchStaff()
