@@ -11,6 +11,7 @@ import Users from "@/pages/admin/Users.vue";
 import Bookings from "@/pages/admin/Bookings.vue";
 import Report from "@/pages/admin/Report.vue";
 import Dashboard from "@/pages/staff/Dashboard.vue";
+import StaffTreks from "@/pages/staff/StaffTreks.vue";
 
 const routes = [
     { path: '/registration', component: Registration },
@@ -26,6 +27,8 @@ const routes = [
     { path: '/admin/report', component: Report },
 
     { path: '/staff/dashboard', component: Dashboard },
+    { path: '/staff/treks', component: StaffTreks },
+
 
 
 
