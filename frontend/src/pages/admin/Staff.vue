@@ -60,7 +60,7 @@ onMounted(() => {
 
             <!-- Search -->
             <div class="mb-3">
-                <input type="text" class="form-control" placeholder="Search treks...">
+                <input type="text" class="form-control" placeholder="Search staff...">
             </div>
 
             <!-- Table -->

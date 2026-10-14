@@ -7,7 +7,7 @@ import { ref, onMounted } from 'vue';
 const staff = ref([])
 const statusOptions = ['Active', 'Deactive', 'Blacklist']
 
-const fetchStaff = async () => {
+const fetchUser = async () => {
     try {
         const response = await API.get("/api/admin/user")
         staff.value = response.data
@@ -19,7 +19,7 @@ const fetchStaff = async () => {
 const editStatus = async (id, newStatus) => {
     try {
         await API.post(`/api/admin/user/${id}/status`, { status: newStatus })
-        fetchStaff() 
+        fetchUser() 
     } catch (error) {
         console.error("Submission failed:", error)
     }
@@ -28,7 +28,7 @@ const editStatus = async (id, newStatus) => {
 
 
 onMounted(() => {
-    fetchStaff()
+    fetchUser()
 })
 </script>
 
@@ -39,12 +39,12 @@ onMounted(() => {
         <main class="admin-content p-4">
 
             <div class="d-flex justify-content-between align-items-center mb-3">
-                <h3 class="fw-bold">Staff</h3>
+                <h3 class="fw-bold">Users</h3>
             </div>
 
         
             <div class="mb-3">
-                <input type="text" class="form-control" placeholder="Search treks...">
+                <input type="text" class="form-control" placeholder="Search users...">
             </div>
 
             
