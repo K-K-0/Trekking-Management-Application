@@ -9,6 +9,7 @@ import CreateStaff from "@/pages/admin/CreateStaff.vue";
 import Staff from "@/pages/admin/Staff.vue";
 import Users from "@/pages/admin/Users.vue";
 import Bookings from "@/pages/admin/Bookings.vue";
+import Report from "@/pages/admin/Report.vue";
 
 const routes = [
     { path: '/registration', component: Registration },
@@ -21,6 +22,9 @@ const routes = [
     { path: '/admin/staff', component: Staff },
     { path: '/admin/users', component: Users },
     { path: '/admin/bookings', component: Bookings },
+    { path: '/admin/report', component: Report },
+
+
 
 
 
