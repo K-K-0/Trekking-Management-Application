@@ -22,6 +22,14 @@ def dashboard():
         "recent_bookings": [b.to_dict() for b in bookings]
     })
 
+@admin_bp.route("/bookings", methods=["GET"])
+@admin_required
+def bookings():
+    bookings = Booking.query.order_by(Booking.booking_date.desc()).all()
+    result = [b.to_dict() for b in bookings]
+    return jsonify(result)
+
+
 @admin_bp.route('/treks', methods=["GET"])
 @admin_required
 def get_treks():
