@@ -7,7 +7,6 @@
       </button>
     </div>
 
-
     <div class="sidebar d-flex flex-column bg-white border-end flex-shrink-0"
      style="width: 250px; height: 100vh; position: sticky; top: 0;">
       <router-link to="/admin/dashboard" class="nav-link" active-class="active">
@@ -34,7 +33,7 @@
         <span class="me-3 fs-5">🔍</span> Search
       </router-link>
 
-      <router-link to="/logout" class="nav-link mt-4 text-danger" active-class="active">
+      <router-link to="/logout" class="nav-link mb-6 text-danger" active-class="active">
         <span class="me-3 fs-5">🚪</span> Logout
       </router-link>
     </div>
