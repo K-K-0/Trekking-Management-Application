@@ -11,23 +11,23 @@
 
   
     <div class="nav flex-column px-2 gap-1">
-      <router-link to="/admin/dashboard" class="nav-link" active-class="active">
+      <router-link to="/user/dashboard" class="nav-link" active-class="active">
         <span class="me-3 fs-5">🏠</span> Dashboard
       </router-link>
 
-      <router-link to="/admin/treks" class="nav-link" active-class="active">
+      <router-link to="/user/treks" class="nav-link" active-class="active">
         <span class="me-3 fs-5">🥾</span> Browse Treks
       </router-link>
 
-      <router-link to="/admin/staff" class="nav-link" active-class="active">
+      <router-link to="/user/bookings" class="nav-link" active-class="active">
         <span class="me-3 fs-5">👨‍💼</span> My Bookings
       </router-link>
 
-      <router-link to="/admin/users" class="nav-link" active-class="active">
+      <router-link to="/user/history" class="nav-link" active-class="active">
         <span class="me-3 fs-5">👥</span> History
       </router-link>
 
-      <router-link to="/admin/bookings" class="nav-link" active-class="active">
+      <router-link to="/user/profile" class="nav-link" active-class="active">
         <span class="me-3 fs-5">📅</span> Profile
       </router-link>
     </div>
