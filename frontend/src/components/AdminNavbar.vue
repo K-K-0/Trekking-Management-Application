@@ -2,14 +2,14 @@
   <div class="sidebar d-flex flex-column bg-white border-end flex-shrink-0"
     style="width: 250px; height: 100vh; position: sticky; top: 0;">
 
-    <!-- Top header -->
+  
     <div class="d-flex align-items-center px-4 py-3 border-bottom mb-2">
       <button class="btn border-0 p-0 me-3">
         <span class="fs-4">☰</span>
       </button>
     </div>
 
-    <!-- Navigation links -->
+  
     <div class="nav flex-column px-2 gap-1">
       <router-link to="/admin/dashboard" class="nav-link" active-class="active">
         <span class="me-3 fs-5">🏠</span> Dashboard
