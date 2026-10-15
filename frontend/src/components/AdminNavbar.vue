@@ -1,15 +1,16 @@
 <template>
-  <div class="sidebar d-flex flex-column bg-white border-end" style="width: 250px; height: 100vh;">
-   
+  <div class="sidebar d-flex flex-column bg-white border-end flex-shrink-0"
+    style="width: 250px; height: 100vh; position: sticky; top: 0;">
+
+    <!-- Top header -->
     <div class="d-flex align-items-center px-4 py-3 border-bottom mb-2">
       <button class="btn border-0 p-0 me-3">
         <span class="fs-4">☰</span>
       </button>
     </div>
 
-
-    <div class="sidebar d-flex flex-column bg-white border-end flex-shrink-0"
-     style="width: 250px; height: 100vh; position: sticky; top: 0;">
+    <!-- Navigation links -->
+    <div class="nav flex-column px-2 gap-1">
       <router-link to="/admin/dashboard" class="nav-link" active-class="active">
         <span class="me-3 fs-5">🏠</span> Dashboard
       </router-link>
@@ -31,10 +32,13 @@
       </router-link>
 
       <router-link to="/admin/report" class="nav-link" active-class="active">
-        <span class="me-3 fs-5">📊</span> Report`
+        <span class="me-3 fs-5">📊</span> Report
       </router-link>
+    </div>
 
-      <router-link to="/logout" class="nav-link mt-4 text-danger" active-class="active">
+    <!-- Logout pinned to the bottom -->
+    <div class="nav flex-column px-2 pb-3 mt-auto border-top pt-2">
+      <router-link to="/logout" class="nav-link text-danger" active-class="active">
         <span class="me-3 fs-5">🚪</span> Logout
       </router-link>
     </div>
