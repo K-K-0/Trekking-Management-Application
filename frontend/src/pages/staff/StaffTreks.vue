@@ -8,10 +8,12 @@ const participants = ref([]);
 const selectedTrekName = ref('');
 const showParticipants = ref(false);
 
+const statusOptions = ['Open', 'Closed', 'Active', 'Completed'];
+
 const treks = async () => {
     try {
         const response = await API.get('/api/staff/dashboard');
-        data.value = response.data;
+        data.value = Array.isArray(response.data) ? response.data : [];
     } catch (error) {
         console.error(error);
     }
@@ -28,6 +30,36 @@ const viewParticipants = async (trek) => {
         console.log(response.data.bookings)
     } catch (error) {
         console.error(error);
+    }
+};
+
+// Update available slots
+const updateSlots = async (trek) => {
+    try {
+        const res = await API.put(`/api/staff/treks/${trek.id}/slots`, {
+            available_slots: trek.available_slots
+        });
+        // backend sends some errors with status 200, so check for it
+        if (res.data.error) alert(res.data.error);
+        else alert('Slots updated');
+    } catch (error) {
+        alert(error.response?.data?.error || 'Could not update slots');
+    } finally {
+        treks(); // reload so the table shows the real saved value
+    }
+};
+
+// Update trek status
+const updateStatus = async (trekId, newStatus) => {
+    try {
+        const res = await API.put(`/api/staff/treks/${trekId}/status`, {
+            status: newStatus
+        });
+        if (res.data.error) alert(res.data.error);
+    } catch (error) {
+        alert(error.response?.data?.error || 'Could not update status');
+    } finally {
+        treks();
     }
 };
 
@@ -66,13 +98,29 @@ onMounted(() => {
                             <td>{{ trek.duration }} Days</td>
                             <td>{{ trek.start_date }}</td>
                             <td>{{ trek.end_date }}</td>
+
+                            <!-- Status dropdown -->
                             <td>
-                                <span :class="trek.status == 'Open' ? 'badge bg-success' : 'badge bg-danger'">
-                                    {{ trek.status }}
-                                </span>
+                                <select class="form-select form-select-sm w-auto mx-auto" :value="trek.status"
+                                    @change="updateStatus(trek.id, $event.target.value)">
+                                    <option v-for="s in statusOptions" :key="s" :value="s">{{ s }}</option>
+                                </select>
                             </td>
-                            <td>{{ trek.available_slots }}</td>
+
+                            <!-- Slots input + save -->
+                            <td>
+                                <div class="d-flex justify-content-center gap-2">
+                                    <input type="number" min="0" :max="trek.total_slots"
+                                        class="form-control form-control-sm slots-input"
+                                        v-model.number="trek.available_slots" />
+                                    <button class="btn btn-sm btn-primary" @click="updateSlots(trek)">
+                                        Save
+                                    </button>
+                                </div>
+                            </td>
+
                             <td>{{ trek.total_slots }}</td>
+
                             <td>
                                 <button class="btn btn-sm btn-dark px-3" @click="viewParticipants(trek)">
                                     View Hikers
@@ -83,6 +131,7 @@ onMounted(() => {
                 </table>
             </div>
 
+            <!-- Participants (shows below the table) -->
             <div v-if="showParticipants" class="participants-box mt-4">
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <h5 class="fw-bold m-0">Participants: {{ selectedTrekName }}</h5>
@@ -130,6 +179,10 @@ onMounted(() => {
 .table {
     background: white;
     border-radius: 8px;
+}
+
+.slots-input {
+    width: 80px;
 }
 
 .participants-box {

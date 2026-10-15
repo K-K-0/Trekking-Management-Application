@@ -108,8 +108,8 @@ onMounted(() => {
                 </div>
 
                 <div class="text-end">
-                    <router-link to="/admin/bookings" class="view-all">
-                        View All Bookings →
+                    <router-link to="/staff/treks" class="view-all">
+                        View All Treks →
                     </router-link>
                 </div>
             </div>
