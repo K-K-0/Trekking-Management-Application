@@ -8,8 +8,8 @@ const treks = ref([])
 const fetchTreks = async () => {
     try {
         const response = await API.get('/api/trek/')
-        treks.value = response.data.result || []
-        console.log(response.data.result)
+        treks.value = response.data.data || response.data.result  || []
+        console.log(response)
     } catch (error) {
         console.log(error)
     }
@@ -23,6 +23,8 @@ const bookTrek = async (id) => {
         console.log(error)
     }
 }
+
+console.log(treks)
 
 onMounted(() => {
     fetchTreks()
