@@ -1,6 +1,6 @@
 from flask import Blueprint, request, jsonify
 from flask_jwt_extended import get_jwt_identity
-# from service.redis import delete_cache
+from service.redis import delete_cache
 from database import db
 from model.trek import Trek
 from model.booking import Booking
@@ -53,7 +53,7 @@ def update_slots(trek_id):
     
     trek.available_slots = int(slots)
     db.session.commit()
-    # delete_cache(f"trek:{trek_id}")
+    delete_cache(f"trek:{trek_id}")
 
     return jsonify({"message": "slots updated successfully", "trek": trek.to_dict()}), 200
 
@@ -80,7 +80,7 @@ def update_status(trek_id):
 
     trek.status = new_status
     db.session.commit()
-    # delete_cache(f"trek:{trek_id}")
+    delete_cache(f"trek:{trek_id}")
 
     return jsonify({"message": f"Trek status set to {new_status}", "Trek": trek.to_dict()})
 
