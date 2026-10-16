@@ -20,7 +20,7 @@ def dashboard():
         d["registered_user"] = Trek.query.filter_by(id=t.id, staff_id=staff_id).count()
         d["total_user"] = Booking.query.filter_by(trek_id=t.id).count()
         d["assigned_treks"] = Trek.query.filter_by(staff_id=staff_id).count()
-        d["ongoing_treks"] = Trek.query.filter_by(staff_id=staff_id, status="Start").count()
+        d["ongoing_treks"] = Trek.query.filter_by(staff_id=staff_id, status="Open").count()
         result.append(d)
     return jsonify(result), 200
 

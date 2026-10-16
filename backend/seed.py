@@ -6,204 +6,134 @@ from model.booking import Booking
 from werkzeug.security import generate_password_hash
 
 app = create_app()
+
+
+def make_user(name, email, password, role, status="Active"):
+    return User(
+        name=name,
+        email=email,
+        password=generate_password_hash(password),
+        role=role,
+        status=status
+    )
+
+
 def seed():
     with app.app_context():
 
-        # Drop and recreate all tables
         db.drop_all()
         db.create_all()
 
-        print("Tables created...")       
+        print("Tables created...")
 
-        # ──────────────────────────────
-        # 2. STAFF
-        # ──────────────────────────────
-        staff1 = User(
-            name="Ravi Sharma",
-            email="ravi@app.com",
-            password=generate_password_hash("staff"),
-            role="staff",
-            status="Active"
-        )
+        # admin = make_user("Admin", "admin@app.com", "admin", "admin")
 
-        staff2 = User(
-            name="Meena Joshi",
-            email="meena@app.com",
-            password=generate_password_hash("staff"),
-            role="staff",
-            status="Active"
-        )
+        staff = [
+            make_user("Ravi Sharma", "ravi@app.com", "staff", "staff"),
+            make_user("Meena Joshi", "meena@app.com", "staff", "staff"),
+            make_user("Suresh Nair", "suresh@app.com", "staff", "staff"),
+            make_user("Anita Desai", "anita@app.com", "staff", "staff"),
+        ]
 
-        # ──────────────────────────────
-        # 3. USERS
-        # ──────────────────────────────
-        user1 = User(
-            name="Arjun Patel",
-            email="arjun@gmail.com",
-            password=generate_password_hash("user"),
-            role="user",
-            status="Active"
-        )
+        users = [
+            make_user("Arjun Patel", "arjun@gmail.com", "user", "user"),
+            make_user("Priya Singh", "priya@gmail.com", "user", "user"),
+            make_user("Karan Mehta", "karan@gmail.com", "user", "user"),
+            make_user("Sneha Reddy", "sneha@gmail.com", "user", "user"),
+            make_user("Rahul Verma", "rahul@gmail.com", "user", "user"),
+            make_user("Amit Sharma", "amit@gmail.com", "user", "user"),
+            make_user("Neha Kapoor", "neha@gmail.com", "user", "user"),
+            make_user("Vikram Rao", "vikram@gmail.com", "user", "user"),
+            make_user("Divya Iyer", "divya@gmail.com", "user", "user"),
+            make_user("Rohan Gupta", "rohan@gmail.com", "user", "user"),
+            make_user("Pooja Nair", "pooja@gmail.com", "user", "user", "Deactive"),
+            make_user("Manish Yadav", "manish@gmail.com", "user", "user", "Blacklist"),
+        ]
 
-        user2 = User(
-            name="Priya Singh",
-            email="priya@gmail.com",
-            password=generate_password_hash("user"),
-            role="user",
-            status="Active"
-        )
-
-        user3 = User(
-            name="Karan Mehta",
-            email="karan@gmail.com",
-            password=generate_password_hash("user"),
-            role="user",
-            status="Active"
-        )
-
-        # Add all users first to get IDs
-        db.session.add_all([staff1, staff2, user1, user2, user3])
+        # db.session.add(admin)
+        db.session.add_all(staff)
+        db.session.add_all(users)
         db.session.commit()
 
         print("Users seeded...")
 
-        # ──────────────────────────────
-        # 4. TREKS
-        # ──────────────────────────────
-        trek1 = Trek(
-            name="Kedarnath Trek",
-            location="Uttarakhand",
-            difficulty="Hard",
-            duration=6,
-            total_slots=20,
-            available_slots=15,
-            status="Open",
-            start_date="2026-06-10",
-            end_date="2026-06-16",
-            staff_id=staff1.id
-        )
+        # key, name, location, difficulty, duration, total_slots, status, start, end, staff index
+        trek_rows = [
+            ("kedarnath", "Kedarnath Trek", "Uttarakhand", "Hard", 6, 20, "Completed", "2026-05-10", "2026-05-16", 0),
+            ("valley", "Valley of Flowers", "Uttarakhand", "Moderate", 4, 30, "Completed", "2026-07-01", "2026-07-05", 0),
+            ("triund", "Triund Trek", "Himachal Pradesh", "Easy", 2, 50, "Completed", "2026-06-20", "2026-06-22", 1),
+            ("stok", "Stok Kangri", "Ladakh", "Hard", 7, 10, "Completed", "2026-08-05", "2026-08-11", 3),
+            ("hampta", "Hampta Pass", "Himachal Pradesh", "Moderate", 5, 25, "Active", "2026-10-14", "2026-10-19", 0),
+            ("kedarkantha", "Kedarkantha Trek", "Uttarakhand", "Moderate", 4, 30, "Active", "2026-10-12", "2026-10-16", 2),
+            ("roopkund", "Roopkund Trek", "Uttarakhand", "Hard", 8, 8, "Closed", "2026-11-05", "2026-11-13", 1),
+            ("chopta", "Chopta Chandrashila", "Uttarakhand", "Easy", 3, 40, "Open", "2026-11-20", "2026-11-23", 2),
+            ("kheerganga", "Kheerganga Trek", "Himachal Pradesh", "Easy", 3, 35, "Open", "2026-11-28", "2026-11-30", None),
+            ("everest", "Everest Base Camp", "Solukhumbu, Nepal", "Hard", 12, 15, "Open", "2026-12-01", "2026-12-12", 3),
+            ("sandakphu", "Sandakphu Trek", "West Bengal", "Moderate", 6, 25, "Open", "2026-12-10", "2026-12-15", None),
+            ("brahmatal", "Brahmatal Trek", "Uttarakhand", "Easy", 5, 20, "Open", "2027-01-15", "2027-01-19", 1),
+        ]
 
-        trek2 = Trek(
-            name="Valley of Flowers",
-            location="Uttarakhand",
-            difficulty="Moderate",
-            duration=4,
-            total_slots=30,
-            available_slots=25,
-            status="Open",
-            start_date="2026-07-01",
-            end_date="2026-07-05",
-            staff_id=staff1.id
-        )
+        # trek key -> list of (user index, booking status)
+        booking_plan = {
+            "kedarnath": [(0, "Completed"), (1, "Completed"), (2, "Completed"), (3, "Completed"),
+                          (4, "Completed"), (5, "Cancelled"), (6, "Completed")],
+            "valley": [(1, "Completed"), (2, "Completed"), (7, "Completed"), (8, "Completed"),
+                       (9, "Cancelled")],
+            "triund": [(0, "Completed"), (3, "Completed"), (4, "Completed"), (5, "Completed"),
+                       (6, "Completed"), (7, "Completed"), (9, "Completed")],
+            "stok": [(2, "Completed"), (6, "Completed"), (8, "Completed")],
+            "hampta": [(0, "Booked"), (1, "Booked"), (4, "Booked"), (7, "Booked"), (9, "Booked")],
+            "kedarkantha": [(2, "Booked"), (3, "Booked"), (5, "Booked"), (8, "Booked")],
+            "roopkund": [(0, "Booked"), (1, "Booked"), (2, "Booked"), (3, "Booked"), (4, "Booked"),
+                         (5, "Booked"), (6, "Booked"), (7, "Booked"), (8, "Cancelled")],
+            "chopta": [(1, "Booked"), (3, "Booked"), (6, "Booked"), (9, "Cancelled")],
+            "everest": [(0, "Booked"), (2, "Booked"), (4, "Booked")],
+            "sandakphu": [(5, "Booked"), (7, "Booked")],
+            "brahmatal": [(1, "Booked"), (8, "Booked")],
+            "kheerganga": [(3, "Booked"), (4, "Cancelled")],
+        }
 
-        trek3 = Trek(
-            name="Triund Trek",
-            location="Himachal Pradesh",
-            difficulty="Easy",
-            duration=2,
-            total_slots=50,
-            available_slots=40,
-            status="Open",
-            start_date="2026-06-20",
-            end_date="2026-06-22",
-            staff_id=staff2.id
-        )
+        treks = {}
+        for key, name, location, difficulty, duration, total, status, start, end, staff_idx in trek_rows:
+            used = sum(1 for _, s in booking_plan.get(key, []) if s in ("Booked", "Completed"))
+            treks[key] = Trek(
+                name=name,
+                location=location,
+                difficulty=difficulty,
+                duration=duration,
+                total_slots=total,
+                available_slots=max(total - used, 0),
+                status=status,
+                start_date=start,
+                end_date=end,
+                staff_id=staff[staff_idx].id if staff_idx is not None else None
+            )
 
-        trek4 = Trek(
-            name="Roopkund Trek",
-            location="Uttarakhand",
-            difficulty="Hard",
-            duration=8,
-            total_slots=15,
-            available_slots=0,
-            status="Closed",
-            start_date="2026-05-01",
-            end_date="2026-05-09",
-            staff_id=staff2.id
-        )
-
-        trek5 = Trek(
-            name="Hampta Pass",
-            location="Himachal Pradesh",
-            difficulty="Moderate",
-            duration=5,
-            total_slots=25,
-            available_slots=10,
-            status="Open",
-            start_date="2026-08-01",
-            end_date="2026-08-06",
-            staff_id=staff1.id
-        )
-
-        trek6 = Trek(
-            name="Chopta Chandrashila",
-            location="Uttarakhand",
-            difficulty="Easy",
-            duration=3,
-            total_slots=40,
-            available_slots=35,
-            status="Pending",
-            start_date="2026-09-10",
-            end_date="2026-09-13",
-            staff_id=None
-        )
-
-        db.session.add_all([trek1, trek2, trek3, trek4, trek5, trek6])
+        db.session.add_all(treks.values())
         db.session.commit()
 
         print("Treks seeded...")
 
-        # ──────────────────────────────
-        # 5. BOOKINGS
-        # ──────────────────────────────
-        booking1 = Booking(
-            user_id=user1.id,
-            trek_id=trek1.id,
-            status="Booked"
-        )
+        bookings = []
+        for key, rows in booking_plan.items():
+            for user_idx, status in rows:
+                bookings.append(Booking(
+                    user_id=users[user_idx].id,
+                    trek_id=treks[key].id,
+                    status=status
+                ))
 
-        booking2 = Booking(
-            user_id=user1.id,
-            trek_id=trek3.id,
-            status="Completed"
-        )
-
-        booking3 = Booking(
-            user_id=user2.id,
-            trek_id=trek2.id,
-            status="Booked"
-        )
-
-        booking4 = Booking(
-            user_id=user2.id,
-            trek_id=trek4.id,
-            status="Cancelled"
-        )
-
-        booking5 = Booking(
-            user_id=user3.id,
-            trek_id=trek5.id,
-            status="Booked"
-        )
-
-        booking6 = Booking(
-            user_id=user3.id,
-            trek_id=trek1.id,
-            status="Booked"
-        )
-
-        db.session.add_all([booking1, booking2, booking3, booking4, booking5, booking6])
+        db.session.add_all(bookings)
         db.session.commit()
 
         print("Bookings seeded...")
         print("\n✅ Seed complete!")
         print("\n── Login Credentials ──────────────────")
-        print("Staff  → ravi@app.com    / staff")
-        print("Staff  → meena@app.com   / staff")
-        print("User   → arjun@gmail.com     / user")
-        print("User   → priya@gmail.com     / user")
-        print("User   → karan@gmail.com     / user")
+        print("Admin  → admin@app.com   / admin")
+        print("Staff  → ravi@app.com    / staff   (also meena, suresh, anita @app.com)")
+        print("User   → arjun@gmail.com / user    (also priya, karan, sneha, rahul... @gmail.com)")
         print("────────────────────────────────────────")
+
 
 if __name__ == "__main__":
     seed()
