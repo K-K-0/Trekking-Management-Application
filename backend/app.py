@@ -24,6 +24,16 @@ def create_app():
     app.config['JWT_HEADER_NAME'] = 'Authorization'
     app.config['JWT_HEADER_TYPE'] = 'Bearer'
 
+    app.config['MAIL_SERVER'] = 'smtp.gmail.com'
+    app.config['MAIL_PORT'] = 587
+    app.config['MAIL_USE_TLS'] = True
+    app.config['MAIL_USERNAME'] = 'your_email@gmail.com'
+    app.config['MAIL_PASSWORD'] = 'your_app_password'
+    app.config['MAIL_DEFAULT_SENDER'] = 'your_email@gmail.com'
+
+    app.config["broker_url"] = "redis://localhost:6379/0"
+    app.config["result_backend"] = "redis://localhost:6379/0"
+
     db.init_app(app)
     jwt = JWTManager(app)
     CORS(app, resources={r"/*": {"origins": "http://localhost:5173"}})
