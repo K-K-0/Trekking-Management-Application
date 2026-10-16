@@ -49,8 +49,6 @@ const Search = async (event) => {
     }
 }
 
-
-
 onMounted(() => {
     fetchStaff()
 })
@@ -58,13 +56,10 @@ onMounted(() => {
 
 <template>
     <div class="admin-layout">
-        <!-- Sidebar -->
         <AdminNavbar />
 
-        <!-- Main content -->
         <main class="admin-content p-4">
 
-            <!-- Header -->
             <div class="d-flex justify-content-between align-items-center mb-3">
                 <h3 class="fw-bold">Staff</h3>
 
@@ -73,47 +68,52 @@ onMounted(() => {
                 </router-link>
             </div>
 
-            <!-- Search -->
             <div class="mb-3">
                 <input type="text" class="form-control" placeholder="Search staff by name or email..."
                     @input="Search">
             </div>
 
-            <!-- Table -->
             <div class="table-responsive">
                 <table class="table table-bordered table-hover align-middle text-center">
                     <thead class="table-light">
                         <tr>
                             <th>ID</th>
                             <th>Name</th>
-                            <th>Gmail</th>
+                            <th>Email</th>
                             <th>Status</th>
                             <th>Actions</th>
                         </tr>
                     </thead>
 
                     <tbody>
-                        <tr v-for="trek in staff" :key="trek.id">
-                            <td>{{ trek.id }}</td>
-                            <td>{{ trek.name }}</td>
-                            <td>{{ trek.email }}</td>
+                        <tr v-if="!staff.length">
+                            <td colspan="5" class="text-muted">No staff found.</td>
+                        </tr>
+
+                        <tr v-for="member in staff" :key="member.id">
+                            <td>{{ member.id }}</td>
+                            <td class="fw-semibold">{{ member.name }}</td>
+                            <td>{{ member.email }}</td>
                             <td>
-                                <span :class="trek.status == 'Open' ? 'badge bg-success' : 'badge bg-danger'">
-                                    {{ trek.status }}
+                                <span class="badge" :class="{
+                                    'bg-success': member.status === 'Active',
+                                    'bg-secondary': member.status === 'Deactive',
+                                    'bg-danger': member.status === 'Blacklist'
+                                }">
+                                    {{ member.status }}
                                 </span>
                             </td>
                             <td>
+                                <div class="d-flex justify-content-center align-items-center gap-2">
+                                    <select class="form-select form-select-sm w-auto" :value="member.status"
+                                        @change="editStatus(member.id, $event.target.value)">
+                                        <option v-for="s in statusOptions" :key="s" :value="s">{{ s }}</option>
+                                    </select>
 
-                                <select class="form-select form-select-sm w-auto mx-auto" :value="trek.status"
-                                    @change="editStatus(trek.id, $event.target.value)">
-                                    <option v-for="s in statusOptions" :key="s" :value="s">{{ s }}</option>
-                                </select>
-
-                                <span>
-                                    <button class="btn btn-sm btn-danger" @click="deleteStaff(trek.id)">
+                                    <button class="btn btn-sm btn-danger" @click="deleteStaff(member.id)">
                                         Delete
                                     </button>
-                                </span>
+                                </div>
                             </td>
                         </tr>
                     </tbody>

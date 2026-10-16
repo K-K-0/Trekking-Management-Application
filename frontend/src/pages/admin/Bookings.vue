@@ -14,7 +14,25 @@ const fetchBookings = async () => {
         console.log(error)
     }
 }
-console.log(bookings)
+
+const Search = async (event) => {
+    const query = event.target.value.trim()
+    if (!query) {
+        fetchBookings()
+        return
+    }
+    try {
+        const users = await API.get(`/api/admin/search/user?q=${query}`)
+        const names = users.data.map(u => u.name)
+
+        const all = await API.get("/api/admin/bookings")
+        bookings.value = all.data.filter(b => names.includes(b.user_name))
+    } catch (error) {
+        console.log(error)
+        bookings.value = []
+    }
+}
+
 onMounted(() => {
     fetchBookings()
 })
@@ -30,11 +48,10 @@ onMounted(() => {
                 <h3 class="fw-bold">Bookings</h3>
             </div>
 
-
             <div class="mb-3">
-                <input type="text" class="form-control" placeholder="Search bookings...">
+                <input type="text" class="form-control" placeholder="Search bookings by user name or email..."
+                    @input="Search">
             </div>
-
 
             <div class="table-responsive">
                 <table class="table table-bordered table-hover align-middle text-center">
@@ -49,12 +66,24 @@ onMounted(() => {
                     </thead>
 
                     <tbody>
+                        <tr v-if="!bookings.length">
+                            <td colspan="5" class="text-muted">No bookings found.</td>
+                        </tr>
+
                         <tr v-for="booking in bookings" :key="booking.id">
                             <td>{{ booking.id }}</td>
                             <td>{{ booking.user_name }}</td>
                             <td>{{ booking.trek_name }}</td>
                             <td>{{ booking.booking_date }}</td>
-                            <td>{{ booking.status }}</td>
+                            <td>
+                                <span class="badge" :class="{
+                                    'bg-success': booking.status === 'Booked',
+                                    'bg-primary': booking.status === 'Completed',
+                                    'bg-danger': booking.status === 'Cancelled'
+                                }">
+                                    {{ booking.status }}
+                                </span>
+                            </td>
                         </tr>
                     </tbody>
                 </table>
