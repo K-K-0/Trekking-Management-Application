@@ -41,10 +41,16 @@ const downloadHistory = async () => {
         link.setAttribute('download', 'booking_history.csv')
         document.body.appendChild(link)
         link.click()
+        link.remove()
+        window.URL.revokeObjectURL(url)
     } catch (error) {
-        console.log(error)
-        alert('Generate export first')
+        console.log('download status:', error.response?.status)
+        if (error.response?.data instanceof Blob) {
+            console.log('download error body:', await error.response.data.text())
+        }
+        alert('Download failed, check the console')
     }
+
 }
 
 onMounted(() => fetchBooking())

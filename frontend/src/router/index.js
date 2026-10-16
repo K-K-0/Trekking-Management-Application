@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from "vue-router";
+
 import Registration from "@/pages/auth/Registration.vue";
 import Login from "@/pages/auth/Login.vue";
 import AdminDashboard from "@/pages/admin/AdminDashboard.vue";
@@ -21,6 +22,7 @@ import History from "@/pages/users/History.vue";
 const routes = [
     { path: '/registration', component: Registration },
     { path: '/login', component: Login },
+
     { path: '/admin/dashboard', component: AdminDashboard },
     { path: '/admin/treks', component: Treks },
     { path: '/admin/trek/add', component: CreateTrek },
@@ -39,17 +41,6 @@ const routes = [
     { path: '/user/bookings', component: MyBooking },
     { path: '/user/profile', component: Profile },
     { path: '/user/history', component: History },
-
-
-
-
-
-
-
-
-
-
-
 
 ]
 
