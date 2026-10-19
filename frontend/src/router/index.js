@@ -18,8 +18,11 @@ import UserTreks from "@/pages/users/UserTreks.vue";
 import MyBooking from "@/pages/users/MyBooking.vue";
 import Profile from "@/pages/users/Profile.vue";
 import History from "@/pages/users/History.vue";
+import Home from "@/components/Home.vue";
 
 const routes = [
+    { path: '/', component: Home },
+
     { path: '/registration', component: Registration },
     { path: '/login', component: Login },
 
