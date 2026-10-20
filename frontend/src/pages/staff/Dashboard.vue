@@ -27,93 +27,83 @@ onMounted(() => {
     <div class="admin-layout">
         <StaffNavbar />
 
-        <div class="admin-main">
+        <main class="admin-content p-4">
 
-            <!-- Top bar -->
-            <div class="topbar d-flex justify-content-between align-items-center px-4 py-3 bg-white border-bottom">
-                <span class="fw-semibold small">Trekking Management Application</span>
+            <div class="header-banner text-white p-4 mb-4 d-flex justify-content-between align-items-center flex-wrap gap-3">
+                <div>
+                    <p class="small mb-1 opacity-75">Welcome back 👋</p>
+                    <h3 class="fw-bold mb-1">{{ data[0]?.staff_name || 'Staff' }}</h3>
+                    <span class="small">Here is an overview of your assigned treks</span>
+                </div>
+                <router-link to="/staff/treks" class="btn btn-light fw-semibold">Manage Treks</router-link>
+            </div>
 
-                <div class="d-flex align-items-center gap-2 small fw-semibold">
-                    <span class="fs-5">👤</span>
-                    Admin
-                    <span class="small">⌄</span>
+            <div class="row g-3 mb-4">
+                <div class="col-12 col-md-4">
+                    <div class="box bg-white p-3 shadow-sm border-start border-4 border-success">
+                        <div class="text-muted small">🏔️ Assigned Treks</div>
+                        <div class="fs-2 fw-bold">{{ data[0]?.assigned_treks ?? 0 }}</div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-4">
+                    <div class="box bg-white p-3 shadow-sm border-start border-4 border-info">
+                        <div class="text-muted small">🧗 Total Participants</div>
+                        <div class="fs-2 fw-bold">{{ data[0]?.total_user ?? 0 }}</div>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-4">
+                    <div class="box bg-white p-3 shadow-sm border-start border-4 border-warning">
+                        <div class="text-muted small">⏳ Ongoing Treks</div>
+                        <div class="fs-2 fw-bold">{{ data[0]?.ongoing_treks ?? 0 }}</div>
+                    </div>
                 </div>
             </div>
 
-            <!-- Content -->
-            <div class="admin-content p-4">
-                <h3 class="fw-bold mb-4">Dashboard</h3>
-
-                <!-- Stat cards -->
-                <div class="row g-3 mb-4">
-                    <div class="col-12 col-sm-6 col-xl-3">
-                        <div class="stat-card">
-                            <div class="stat-label">Assigned Treks</div>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <span class="stat-value">{{ data[0]?.assigned_treks }}</span>
-                                <span class="stat-icon">🏔️</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-12 col-sm-6 col-xl-3">
-                        <div class="stat-card">
-                            <div class="stat-label">Total Participents</div>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <span class="stat-value">{{ data[0]?.total_user }}</span>
-                                <span class="stat-icon">🧗</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-12 col-sm-6 col-xl-3">
-                        <div class="stat-card">
-                            <div class="stat-label">Ongoing Treks</div>
-                            <div class="d-flex justify-content-between align-items-center">
-                                <span class="stat-value">{{ data[0]?.ongoing_treks }}</span>
-                                <span class="stat-icon">👨‍💼</span>
-                            </div>
-                        </div>
-                    </div>
-
-
+            <div class="box bg-white p-3 shadow-sm">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold mb-0">My Assigned Treks</h5>
+                    <router-link to="/staff/treks" class="view-all">View all →</router-link>
                 </div>
 
-                <!-- Recent bookings -->
-                <h6 class="fw-bold mb-3">Recent Bookings</h6>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Trek</th>
+                                <th>Dates</th>
+                                <th>Participants</th>
+                                <th>Slots</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr v-if="!data.length">
+                                <td colspan="5" class="text-center text-muted py-4">No treks assigned yet.</td>
+                            </tr>
 
-                <div class="table-card mb-4">
-                    <div class="table-responsive">
-                        <table class="table align-middle mb-0">
-                            <thead class="table-light">
-                                <tr>
-                                    <th>Trek Name</th>
-                                    <th>Date</th>
-                                    <th>Participants</th>
-                                    <th>Slots</th>
-                                    <th>Status</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr v-for="trek in data" :key="trek.id">
-                                    <td>{{ trek.name }}</td>
-                                    <td>{{ trek.start_date }} to {{ trek.end_date }}</td>
-                                    <td>{{ trek.registered_user }}</td>
-                                    <td>{{ trek.total_slots }}</td>
-                                    <td>{{ trek.status }}</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <div class="text-end">
-                    <router-link to="/staff/treks" class="view-all">
-                        View All Treks →
-                    </router-link>
+                            <tr v-for="trek in data" :key="trek.id">
+                                <td>
+                                    <div class="fw-semibold">{{ trek.name }}</div>
+                                    <div class="text-muted small">{{ trek.location }}</div>
+                                </td>
+                                <td>{{ trek.start_date }} to {{ trek.end_date }}</td>
+                                <td>{{ trek.registered_user }}</td>
+                                <td>{{ trek.total_slots }}</td>
+                                <td>
+                                    <span class="badge rounded-pill px-3 py-2"
+                                        :class="trek.status === 'Open' ? 'bg-success-subtle text-success' : 'bg-secondary-subtle text-secondary'">
+                                        {{ trek.status }}
+                                    </span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
-        </div>
+
+        </main>
     </div>
 </template>
 
@@ -121,60 +111,35 @@ onMounted(() => {
 <style scoped>
 .admin-layout {
     display: flex;
+    width: 100%;
     min-height: 100vh;
-}
-
-.admin-main {
-    flex: 1;
-    min-width: 0;
-    background: #f8f9fa;
-    display: flex;
-    flex-direction: column;
 }
 
 .admin-content {
     flex: 1;
+    min-width: 0;
+    background: #f2f8f6;
 }
 
-.stat-card {
-    background: white;
-    border: 1px solid #dee2e6;
-    border-radius: 10px;
-    padding: 16px 18px;
+.header-banner {
+    border-radius: 14px;
+    background: linear-gradient(120deg, #0f766e, #14b8a6);
+}
+
+.box {
+    border-radius: 14px;
     height: 100%;
 }
 
-.stat-label {
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: #212529;
-    margin-bottom: 8px;
-}
-
-.stat-value {
-    font-size: 1.8rem;
-    font-weight: 700;
-    line-height: 1;
-}
-
-.stat-icon {
-    font-size: 1.8rem;
-}
-
-.table-card {
-    background: white;
-    border: 1px solid #dee2e6;
-    border-radius: 10px;
-    overflow: hidden;
+.table thead th {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: #94a3b8;
 }
 
 .view-all {
-    color: #0d6efd;
+    color: #0f766e;
     font-weight: 600;
     text-decoration: none;
-}
-
-.view-all:hover {
-    text-decoration: underline;
 }
 </style>
