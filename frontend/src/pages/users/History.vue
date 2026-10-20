@@ -24,43 +24,53 @@ onMounted(() => {
         <UserNavbar />
 
         <main class="admin-content p-4">
-            <h3 class="fw-bold mb-3">Booking History</h3>
 
-            <div class="table-responsive">
-                <table class="table table-bordered table-hover align-middle text-center">
-                    <thead class="table-light">
-                        <tr>
-                            <th>#</th>
-                            <th>Trek Name</th>
-                            <th>Location</th>
-                            <th>Booking Date</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-                        <tr v-if="!bookings.length">
-                            <td colspan="5" class="text-muted">No bookings yet.</td>
-                        </tr>
-
-                        <tr v-for="(booking, index) in bookings" :key="booking.id">
-                            <td>{{ index + 1 }}</td>
-                            <td class="fw-semibold">{{ booking.trek_name }}</td>
-                            <td>{{ booking.trek_location }}</td>
-                            <td>{{ booking.booking_date }}</td>
-                            <td>
-                                <span class="badge" :class="{
-                                    'bg-success': booking.status === 'Booked',
-                                    'bg-primary': booking.status === 'Completed',
-                                    'bg-danger': booking.status === 'Cancelled'
-                                }">
-                                    {{ booking.status }}
-                                </span>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
+            <div class="header-banner text-white p-4 mb-4">
+                <h3 class="fw-bold mb-1">Booking History</h3>
+                <span class="small">All the treks you have booked so far</span>
             </div>
+
+            <div class="table-card bg-white p-3 shadow-sm">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Trek</th>
+                                <th>Booking Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr v-if="!bookings.length">
+                                <td colspan="4" class="text-center text-muted py-4">No bookings yet.</td>
+                            </tr>
+
+                            <tr v-for="(booking, index) in bookings" :key="booking.id">
+                                <td class="text-muted">{{ index + 1 }}</td>
+                                <td>
+                                    <div class="fw-semibold">{{ booking.trek_name }}</div>
+                                    <div class="text-muted small">{{ booking.trek_location }}</div>
+                                </td>
+                                <td>
+                                    {{ new Date(booking.booking_date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) }}
+                                </td>
+                                <td>
+                                    <span class="badge rounded-pill px-3 py-2" :class="{
+                                        'bg-success-subtle text-success': booking.status === 'Booked',
+                                        'bg-primary-subtle text-primary': booking.status === 'Completed',
+                                        'bg-danger-subtle text-danger': booking.status === 'Cancelled'
+                                    }">
+                                        {{ booking.status }}
+                                    </span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
         </main>
     </div>
 </template>
@@ -68,21 +78,28 @@ onMounted(() => {
 <style scoped>
 .admin-layout {
     display: flex;
+    width: 100%;
     min-height: 100vh;
 }
 
 .admin-content {
     flex: 1;
     min-width: 0;
-    background: #f8f9fa;
+    background: #f4f6fb;
 }
 
-.table {
-    background: white;
-    border-radius: 8px;
+.header-banner {
+    border-radius: 14px;
+    background: linear-gradient(120deg, #4f46e5, #7c3aed);
 }
 
-h3 {
-    margin: 0;
+.table-card {
+    border-radius: 14px;
+}
+
+.table thead th {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: #94a3b8;
 }
 </style>

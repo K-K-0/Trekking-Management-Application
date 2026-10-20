@@ -62,60 +62,67 @@ onMounted(() => fetchBooking())
 
         <main class="admin-content p-4">
 
-            <!-- Header -->
-            <div class="d-flex justify-content-between align-items-center mb-3">
-                <h3 class="fw-bold">My Bookings</h3>
+            <div class="header-banner text-white p-4 mb-4 d-flex justify-content-between align-items-center flex-wrap gap-3">
+                <div>
+                    <h3 class="fw-bold mb-1">My Bookings</h3>
+                    <span class="small">View and manage your trek bookings</span>
+                </div>
 
                 <div class="d-flex gap-2">
-                    <button class="btn btn-outline-primary btn-sm" @click="exportHistory">Export</button>
-                    <button class="btn btn-outline-success btn-sm" @click="downloadHistory">Download</button>
+                    <button class="btn btn-light btn-sm fw-semibold" @click="exportHistory">Export</button>
+                    <button class="btn btn-outline-light btn-sm fw-semibold" @click="downloadHistory">Download</button>
                 </div>
             </div>
 
-            <!-- Table -->
-            <div class="table-responsive">
-                <table class="table table-bordered table-hover align-middle text-center">
-                    <thead class="table-light">
-                        <tr>
-                            <th>#</th>
-                            <th>Trek Name</th>
-                            <th>Location</th>
-                            <th>Date</th>
-                            <th>Status</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
+            <div class="table-card bg-white p-3 shadow-sm">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Trek</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th class="text-end">Action</th>
+                            </tr>
+                        </thead>
 
-                    <tbody>
-                        <tr v-if="!bookings.length">
-                            <td colspan="6" class="text-muted">No bookings yet.</td>
-                        </tr>
+                        <tbody>
+                            <tr v-if="!bookings.length">
+                                <td colspan="5" class="text-center text-muted py-4">No bookings yet.</td>
+                            </tr>
 
-                        <tr v-for="(booking, index) in bookings" :key="booking.id">
-                            <td>{{ index + 1 }}</td>
-                            <td class="fw-semibold">{{ booking.trek_name }}</td>
-                            <td>{{ booking.trek_location }}</td>
-                            <td>{{ booking.booking_date }}</td>
-                            <td>
-                                <span class="badge" :class="{
-                                    'bg-success': booking.status === 'Booked',
-                                    'bg-danger': booking.status === 'Cancelled',
-                                    'bg-primary': booking.status === 'Completed'
-                                }">
-                                    {{ booking.status }}
-                                </span>
-                            </td>
-                            <td>
-                                <button v-if="booking.status === 'Booked'" class="btn btn-sm btn-danger"
-                                    @click="cancelBooking(booking.id)">
-                                    Cancel
-                                </button>
-                                <span v-else class="text-muted">-</span>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
+                            <tr v-for="(booking, index) in bookings" :key="booking.id">
+                                <td class="text-muted">{{ index + 1 }}</td>
+                                <td>
+                                    <div class="fw-semibold">{{ booking.trek_name }}</div>
+                                    <div class="text-muted small">{{ booking.trek_location }}</div>
+                                </td>
+                                <td>
+                                    {{ new Date(booking.booking_date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) }}
+                                </td>
+                                <td>
+                                    <span class="badge rounded-pill px-3 py-2" :class="{
+                                        'bg-success-subtle text-success': booking.status === 'Booked',
+                                        'bg-danger-subtle text-danger': booking.status === 'Cancelled',
+                                        'bg-primary-subtle text-primary': booking.status === 'Completed'
+                                    }">
+                                        {{ booking.status }}
+                                    </span>
+                                </td>
+                                <td class="text-end">
+                                    <button v-if="booking.status === 'Booked'" class="btn btn-sm btn-outline-danger"
+                                        @click="cancelBooking(booking.id)">
+                                        Cancel
+                                    </button>
+                                    <span v-else class="text-muted">-</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
+
         </main>
     </div>
 </template>
@@ -123,21 +130,28 @@ onMounted(() => fetchBooking())
 <style scoped>
 .admin-layout {
     display: flex;
+    width: 100%;
     min-height: 100vh;
 }
 
 .admin-content {
     flex: 1;
     min-width: 0;
-    background: #f8f9fa;
+    background: #f4f6fb;
 }
 
-.table {
-    background: white;
-    border-radius: 8px;
+.header-banner {
+    border-radius: 14px;
+    background: linear-gradient(120deg, #4f46e5, #7c3aed);
 }
 
-h3 {
-    margin: 0;
+.table-card {
+    border-radius: 14px;
+}
+
+.table thead th {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: #94a3b8;
 }
 </style>

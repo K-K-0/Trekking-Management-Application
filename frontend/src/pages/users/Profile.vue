@@ -3,6 +3,7 @@ import { ref, onMounted } from "vue"
 import API from "@/api/axios"
 import UserNavbar from "@/components/UserNavbar.vue"
 
+
 const form = ref({
     name: "",
     email: "",
@@ -44,50 +45,59 @@ onMounted(() => fetchProfile())
         <UserNavbar />
 
         <main class="admin-content p-4">
-            <h3 class="fw-bold mb-4">My Profile</h3>
+
+            <div class="header-banner text-white p-4 mb-4">
+                <h3 class="fw-bold mb-1">My Profile</h3>
+                <span class="small">View and update your personal information</span>
+            </div>
 
             <div class="row g-4">
 
-                <!-- Left side: details -->
                 <div class="col-12 col-lg-4">
-                    <div class="panel text-center">
-                        <div class="avatar mx-auto mb-3">
+                    <div class="box bg-white p-4 shadow-sm text-center">
+                        <div class="avatar bg-primary text-white fw-bold mx-auto mb-3">
                             {{ form.name ? form.name.charAt(0).toUpperCase() : 'U' }}
                         </div>
+
                         <h5 class="fw-bold mb-1">{{ form.name || '-' }}</h5>
-                        <p class="text-muted small mb-3">{{ form.email || '-' }}</p>
-                        <span class="badge bg-primary">Trekker</span>
+                        <span class="badge rounded-pill bg-primary-subtle text-primary px-3 py-2 mb-3">Trekker</span>
+
+                        <div class="text-start small border-top pt-3">
+                            <div class="text-muted">Email</div>
+                            <div class="fw-semibold text-break">{{ form.email || '-' }}</div>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Right side: update form -->
                 <div class="col-12 col-lg-8">
-                    <div class="panel">
-                        <h6 class="fw-bold mb-3">Update Information</h6>
+                    <div class="box bg-white p-4 shadow-sm">
+                        <h5 class="fw-bold mb-3">Update Information</h5>
 
                         <form @submit.prevent="updateProfile">
-                            <div class="mb-3">
-                                <label class="form-label fw-semibold small">Full Name</label>
-                                <input type="text" class="form-control" placeholder="Your full name"
-                                    v-model="form.name" />
+                            <div class="row g-3">
+                                <div class="col-12 col-md-6">
+                                    <label class="form-label small fw-semibold">Full Name</label>
+                                    <input type="text" class="form-control" placeholder="Your full name"
+                                        v-model="form.name" />
+                                </div>
+
+                                <div class="col-12 col-md-6">
+                                    <label class="form-label small fw-semibold">Email Address</label>
+                                    <input type="email" class="form-control" placeholder="Your email"
+                                        v-model="form.email" />
+                                </div>
+
+                                <div class="col-12">
+                                    <label class="form-label small fw-semibold">New Password</label>
+                                    <input type="password" class="form-control" placeholder="Leave blank if unchanged"
+                                        v-model="form.password" />
+                                    <div class="form-text">Only fill this if you want to change your password.</div>
+                                </div>
                             </div>
 
-                            <div class="mb-3">
-                                <label class="form-label fw-semibold small">Email Address</label>
-                                <input type="email" class="form-control" placeholder="Your email"
-                                    v-model="form.email" />
-                            </div>
-
-                            <div class="mb-3">
-                                <label class="form-label fw-semibold small">New Password</label>
-                                <input type="password" class="form-control" placeholder="Leave blank if unchanged"
-                                    v-model="form.password" />
-                                <div class="form-text">Only fill this if you want to change your password.</div>
-                            </div>
-
-                            <div class="d-flex gap-2">
-                                <button type="submit" class="btn btn-primary">Save Changes</button>
+                            <div class="d-flex justify-content-end gap-2 border-top pt-3 mt-4">
                                 <button type="button" class="btn btn-light border" @click="fetchProfile">Reset</button>
+                                <button type="submit" class="btn btn-primary px-4">Save Changes</button>
                             </div>
                         </form>
                     </div>
@@ -101,37 +111,33 @@ onMounted(() => fetchProfile())
 <style scoped>
 .admin-layout {
     display: flex;
+    width: 100%;
     min-height: 100vh;
 }
 
 .admin-content {
     flex: 1;
     min-width: 0;
-    background: #f8f9fa;
+    background: #f4f6fb;
 }
 
-.panel {
-    background: white;
-    border: 1px solid #dee2e6;
-    border-radius: 10px;
-    padding: 24px;
+.header-banner {
+    border-radius: 14px;
+    background: linear-gradient(120deg, #4f46e5, #7c3aed);
+}
+
+.box {
+    border-radius: 14px;
     height: 100%;
 }
 
 .avatar {
-    width: 90px;
-    height: 90px;
+    width: 80px;
+    height: 80px;
     border-radius: 50%;
-    background: #eaf2ff;
-    color: #0d6efd;
-    font-size: 2.2rem;
-    font-weight: 700;
+    font-size: 2rem;
     display: flex;
     align-items: center;
     justify-content: center;
-}
-
-h3 {
-    margin: 0;
 }
 </style>
